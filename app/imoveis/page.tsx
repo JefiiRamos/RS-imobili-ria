@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import PropertyModal from '@/components/property-modal'
 import PropertyCard from '@/components/property-card'
 import { Filter } from 'lucide-react'
 
@@ -97,6 +98,7 @@ const allProperties = [
 
 export default function PropertiesPage() {
   const [selectedType, setSelectedType] = useState<string | null>(null)
+  const [selectedProperty, setSelectedProperty] = useState(null)
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 4000000])
   const [bedroomFilter, setBedroomFilter] = useState<number | null>(null)
 
@@ -114,9 +116,11 @@ export default function PropertiesPage() {
 
   return (
     <main className="min-h-screen bg-[#001a2e]">
+      <PropertyModal property={selectedProperty} onClose={() => setSelectedProperty(null)} />
+
       {/* Page Header */}
-      <section className="bg-gradient-to-r from-[#0a2d4d] to-[#001a2e] py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-linear-to-b from-[#0a2d4d] to-[#001a2e] pt-32 pb-20">
+        <div className="max-w-7xl mx-auto px- sm:px-6 lg:px-8">
           <h1 className="text-5xl font-bold text-white mb-4">Nossos Imóveis</h1>
           <p className="text-gray-300 text-lg">
             Encontre o imóvel perfeito entre nossa seleção exclusiva
@@ -130,8 +134,8 @@ export default function PropertiesPage() {
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Sidebar Filters */}
             <div className="lg:col-span-1">
-              <div className="bg-[#0a2d4d] rounded-lg p-6 sticky top-24">
-                <div className="flex items-center gap-2 mb-6">
+              <div className="bg-white/5 border border-white/10 rounded-lg p-6 sticky top-24 backdrop-blur-sm">
+                <div className="flex items-center gap-2 mb-8">
                   <Filter size={20} className="text-[#d4a574]" />
                   <h2 className="text-xl font-bold text-white">Filtros</h2>
                 </div>
@@ -139,13 +143,13 @@ export default function PropertiesPage() {
                 {/* Type Filter */}
                 <div className="mb-6">
                   <h3 className="text-white font-semibold mb-3 text-sm">Tipo de Imóvel</h3>
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     <button
                       onClick={() => setSelectedType(null)}
-                      className={`block w-full text-left px-3 py-2 rounded transition-colors ${
+                      className={`relative w-full text-left py-1 transition-colors ${
                         selectedType === null
-                          ? 'bg-[#d4a574] text-[#001a2e] font-semibold'
-                          : 'text-gray-300 hover:text-[#d4a574]'
+                          ? 'text-white font-semibold after:absolute after:bg-[#d4a574] after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:scale-x-100'
+                          : 'text-gray-300 hover:text-white after:absolute after:bg-[#d4a574] after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-300'
                       }`}
                     >
                       Todos
@@ -154,10 +158,10 @@ export default function PropertiesPage() {
                       <button
                         key={type}
                         onClick={() => setSelectedType(type)}
-                        className={`block w-full text-left px-3 py-2 rounded transition-colors ${
+                        className={`relative w-full text-left py-1 transition-colors ${
                           selectedType === type
-                            ? 'bg-[#d4a574] text-[#001a2e] font-semibold'
-                            : 'text-gray-300 hover:text-[#d4a574]'
+                            ? 'text-white font-semibold after:absolute after:bg-[#d4a574] after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:scale-x-100'
+                            : 'text-gray-300 hover:text-white after:absolute after:bg-[#d4a574] after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-300'
                         }`}
                       >
                         {type}
@@ -169,13 +173,13 @@ export default function PropertiesPage() {
                 {/* Bedroom Filter */}
                 <div className="mb-6">
                   <h3 className="text-white font-semibold mb-3 text-sm">Quartos</h3>
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     <button
                       onClick={() => setBedroomFilter(null)}
-                      className={`block w-full text-left px-3 py-2 rounded transition-colors ${
+                      className={`relative w-full text-left py-1 transition-colors ${
                         bedroomFilter === null
-                          ? 'bg-[#d4a574] text-[#001a2e] font-semibold'
-                          : 'text-gray-300 hover:text-[#d4a574]'
+                          ? 'text-white font-semibold after:absolute after:bg-[#d4a574] after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:scale-x-100'
+                          : 'text-gray-300 hover:text-white after:absolute after:bg-[#d4a574] after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-300'
                       }`}
                     >
                       Qualquer um
@@ -184,10 +188,10 @@ export default function PropertiesPage() {
                       <button
                         key={bedrooms}
                         onClick={() => setBedroomFilter(bedrooms)}
-                        className={`block w-full text-left px-3 py-2 rounded transition-colors ${
+                        className={`relative w-full text-left py-1 transition-colors ${
                           bedroomFilter === bedrooms
-                            ? 'bg-[#d4a574] text-[#001a2e] font-semibold'
-                            : 'text-gray-300 hover:text-[#d4a574]'
+                            ? 'text-white font-semibold after:absolute after:bg-[#d4a574] after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:scale-x-100'
+                            : 'text-gray-300 hover:text-white after:absolute after:bg-[#d4a574] after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-300'
                         }`}
                       >
                         {bedrooms}+ quartos
@@ -228,7 +232,7 @@ export default function PropertiesPage() {
               {filteredProperties.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {filteredProperties.map((property) => (
-                    <PropertyCard key={property.id} property={property} />
+                    <PropertyCard key={property.id} property={property} onClick={() => setSelectedProperty(property as any)} />
                   ))}
                 </div>
               ) : (

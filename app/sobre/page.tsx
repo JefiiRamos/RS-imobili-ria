@@ -4,9 +4,9 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen bg-[#001a2e]">
       {/* Page Header */}
-      <section className="bg-gradient-to-r from-[#0a2d4d] to-[#001a2e] py-16">
+      <section className="bg-gradient-to-b from-[#0a2d4d] to-[#001a2e] pt-32 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-5xl font-bold text-white mb-6">Sobre RS Imobiliária</h1>
+          <h1 className="text-5xl font-bold text-white mb-6">Sobre Nós</h1>
           <p className="text-xl text-gray-300 max-w-2xl">
             Soluções imobiliárias com credibilidade e excelência há mais de 15 anos no mercado
           </p>
@@ -14,7 +14,7 @@ export default function AboutPage() {
       </section>
 
       {/* Company Story */}
-      <section className="py-16">
+      <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -33,7 +33,7 @@ export default function AboutPage() {
               <img
                 src="/placeholder.svg?key=5s9k1"
                 alt="Escritório RS Imobiliária"
-                className="rounded-lg w-full h-auto"
+                className="rounded-lg w-full h-auto shadow-2xl"
               />
             </div>
           </div>
@@ -41,14 +41,14 @@ export default function AboutPage() {
       </section>
 
       {/* Values Section */}
-      <section className="py-16 bg-[#0a2d4d]">
+      <section className="py-20 bg-gradient-to-b from-[#001a2e] to-[#0a2d4d]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl font-bold text-white mb-12 text-center">Nossos Valores</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Value 1 */}
-            <div className="bg-[#001a2e] p-8 rounded-lg border border-[#1a4d6d]">
-              <Award className="w-12 h-12 text-[#d4a574] mb-4" />
+            <div className="bg-white/5 border border-white/10 p-8 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300">
+              <Award className="w-12 h-12 text-[#d4a574] mb-4 mx-auto" />
               <h3 className="text-xl font-bold text-white mb-3">Excelência</h3>
               <p className="text-gray-300">
                 Comprometidos com o mais alto padrão de qualidade em cada serviço prestado
@@ -56,8 +56,8 @@ export default function AboutPage() {
             </div>
 
             {/* Value 2 */}
-            <div className="bg-[#001a2e] p-8 rounded-lg border border-[#1a4d6d]">
-              <Heart className="w-12 h-12 text-[#d4a574] mb-4" />
+            <div className="bg-white/5 border border-white/10 p-8 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300">
+              <Heart className="w-12 h-12 text-[#d4a574] mb-4 mx-auto" />
               <h3 className="text-xl font-bold text-white mb-3">Dedicação</h3>
               <p className="text-gray-300">
                 Cada cliente é especial e merece atendimento personalizado e dedicado
@@ -65,8 +65,8 @@ export default function AboutPage() {
             </div>
 
             {/* Value 3 */}
-            <div className="bg-[#001a2e] p-8 rounded-lg border border-[#1a4d6d]">
-              <Users className="w-12 h-12 text-[#d4a574] mb-4" />
+            <div className="bg-white/5 border border-white/10 p-8 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300">
+              <Users className="w-12 h-12 text-[#d4a574] mb-4 mx-auto" />
               <h3 className="text-xl font-bold text-white mb-3">Confiança</h3>
               <p className="text-gray-300">
                 Relacionamento baseado na transparência e honestidade em todas as operações
@@ -74,8 +74,8 @@ export default function AboutPage() {
             </div>
 
             {/* Value 4 */}
-            <div className="bg-[#001a2e] p-8 rounded-lg border border-[#1a4d6d]">
-              <Zap className="w-12 h-12 text-[#d4a574] mb-4" />
+            <div className="bg-white/5 border border-white/10 p-8 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300">
+              <Zap className="w-12 h-12 text-[#d4a574] mb-4 mx-auto" />
               <h3 className="text-xl font-bold text-white mb-3">Inovação</h3>
               <p className="text-gray-300">
                 Utilizando tecnologia moderna para oferecer a melhor experiência
@@ -86,13 +86,13 @@ export default function AboutPage() {
       </section>
 
       {/* Team Section */}
-      <section className="py-16">
+      <section className="py-20 bg-gradient-to-b from-[#0a2d4d] to-[#001a2e]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl font-bold text-white mb-12 text-center">Nosso Time</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Team Member 1 */}
-            <div className="bg-[#0a2d4d] rounded-lg overflow-hidden">
+            <div className="bg-white/5 border border-white/10 rounded-lg overflow-hidden hover:-translate-y-2 transition-transform duration-300">
               <img
                 src="/placeholder.svg?key=t1a2b"
                 alt="Marina Silva"
@@ -108,7 +108,7 @@ export default function AboutPage() {
             </div>
 
             {/* Team Member 2 */}
-            <div className="bg-[#0a2d4d] rounded-lg overflow-hidden">
+            <div className="bg-white/5 border border-white/10 rounded-lg overflow-hidden hover:-translate-y-2 transition-transform duration-300">
               <img
                 src="/placeholder.svg?key=c3d4e"
                 alt="Roberto Santos"
@@ -124,7 +124,7 @@ export default function AboutPage() {
             </div>
 
             {/* Team Member 3 */}
-            <div className="bg-[#0a2d4d] rounded-lg overflow-hidden">
+            <div className="bg-white/5 border border-white/10 rounded-lg overflow-hidden hover:-translate-y-2 transition-transform duration-300">
               <img
                 src="/placeholder.svg?key=f5g6h"
                 alt="Juliana Costa"
@@ -143,7 +143,7 @@ export default function AboutPage() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-[#0a2d4d]">
+      <section className="py-20 bg-gradient-to-b from-[#001a2e] to-[#001a2e]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
             <div>

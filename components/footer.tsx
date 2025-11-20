@@ -3,12 +3,14 @@ import { Mail, Phone, MapPin } from 'lucide-react'
 
 export default function Footer() {
   return (
-    <footer className="bg-[#001a2e] border-t border-[#0a2d4d] mt-20">
+    <footer className="bg-[#001a2e] border-t border-[#0a2d4d] pt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-8">
           {/* About */}
           <div>
-            <h3 className="text-[#d4a574] font-bold mb-4">Sobre RS Imobiliária</h3>
+            <Link href="/" className="block mb-4">
+               <img src="/logoimobiliaria.png" alt="Logo" className="h-32 w-auto" />
+            </Link>
             <p className="text-gray-300 text-sm leading-relaxed">
               Soluções imobiliárias com credibilidade e excelência. Ajudamos você a encontrar o imóvel dos seus sonhos.
             </p>

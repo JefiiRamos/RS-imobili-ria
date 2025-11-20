@@ -1,6 +1,10 @@
+'use client'
+
+import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Send } from 'lucide-react'
 import PropertyCard from '@/components/property-card'
+import PropertyModal from '@/components/property-modal'
 
 const featuredProperties = [
   {
@@ -42,13 +46,22 @@ const featuredProperties = [
 ]
 
 export default function Home() {
+  const [selectedProperty, setSelectedProperty] = useState(null)
+
   return (
     <main className="min-h-screen">
+      <PropertyModal property={selectedProperty} onClose={() => setSelectedProperty(null)} />
+
       {/* Hero Section */}
-      <section className="bg-[#001a2e] pt-16 pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row gap-12 items-center">
-            <div className="flex-1 space-y-6">
+      <section
+  className="relative bg-cover bg-center text-white h-screen flex items-center"
+  style={{ backgroundImage: 'url("/house.jpg")' }}
+>
+        <div className="absolute inset-0 bg-black opacity-50"></div>
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black to-transparent"></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="lg:w-1/2">
+            <div className="space-y-6">
               <h1 className="text-5xl lg:text-6xl font-bold text-white leading-tight text-balance">
                 Encontre o imóvel dos seus sonhos.
               </h1>
@@ -57,28 +70,21 @@ export default function Home() {
               </p>
               <Link
                 href="/imoveis"
-                className="inline-flex items-center gap-2 px-8 py-3 bg-[#d4a574] text-[#001a2e] rounded-lg font-bold hover:bg-[#b8935f] transition-colors"
+                className="group inline-flex items-center gap-3 px-8 py-3 border border-[#d4a574] text-[#d4a574] rounded-lg font-bold hover:bg-[#d4a574]/10 backdrop-blur-sm transition-all duration-300"
               >
                 Ver imóveis disponíveis
+                <ArrowRight size={20} />
               </Link>
-            </div>
-
-            <div className="flex-1 relative h-96 lg:h-96">
-              <img
-                src="/luxury-modern-house-exterior-night.jpg"
-                alt="Imóvel em destaque"
-                className="w-full h-full object-cover rounded-lg shadow-2xl"
-              />
             </div>
           </div>
         </div>
       </section>
 
       {/* Featured Properties Section */}
-      <section className="py-20 bg-[#001a2e]">
+      <section className="py-20 bg-gradient-to-b from-black to-[#001a2e]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <h2 className="text-4xl font-bold text-white mb-4">Imóveis em Destaque</h2>
+          <div className="mb-12 text-center">
+            <h2 className="text-4xl font-bold text-white mb-4 animate-fade-in-up">Imóveis em Destaque</h2>
             <p className="text-gray-300 text-lg">
               Confira nossa seleção de propriedades premium
             </p>
@@ -86,14 +92,14 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {featuredProperties.map((property) => (
-              <PropertyCard key={property.id} property={property} />
+              <PropertyCard key={property.id} property={property} onClick={() => setSelectedProperty(property as any)} />
             ))}
           </div>
 
           <div className="mt-12 text-center">
             <Link
               href="/imoveis"
-              className="inline-flex items-center gap-2 px-8 py-3 border-2 border-[#d4a574] text-[#d4a574] rounded-lg font-bold hover:bg-[#d4a574] hover:text-[#001a2e] transition-colors"
+              className="group inline-flex items-center gap-3 px-8 py-3 border border-[#d4a574] text-[#d4a574] rounded-lg font-bold hover:bg-[#d4a574]/10 backdrop-blur-sm transition-all duration-300"
             >
               Ver todos os imóveis
               <ArrowRight size={20} />
@@ -102,49 +108,71 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20 bg-[#0a2d4d]">
+      {/* Testimonials Section */}
+      <section className="py-20 bg-gradient-to-b from-[#001a2e] to-[#0a2d4d]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            {/* Feature 1 */}
-            <div className="text-center">
-              <div className="w-16 h-16 bg-[#d4a574] rounded-lg flex items-center justify-center mx-auto mb-6">
-                <svg className="w-8 h-8 text-[#001a2e]" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold text-white mb-3">Credibilidade</h3>
-              <p className="text-gray-300">
-                Mais de 15 anos de experiência no mercado imobiliário
-              </p>
+          <div className="mb-12 text-center">
+            <h2 className="text-4xl font-bold text-white mb-4 animate-fade-in-up">O que nossos clientes dizem</h2>
+            <p className="text-gray-300 text-lg">
+              A satisfação de quem confia em nosso trabalho.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Testimonial Card 1 */}
+            <div className="bg-white/5 border border-white/10 p-8 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300">
+              <p className="text-gray-300 italic mb-6">"A equipe foi incrível do início ao fim. Encontraram a casa dos meus sonhos em tempo recorde. Profissionalismo e dedicação definem o serviço."</p>
+              <p className="font-bold text-white">Ana Clara Souza</p>
+              <p className="text-sm text-[#d4a574]">Cliente Satisfeita</p>
             </div>
-
-            {/* Feature 2 */}
-            <div className="text-center">
-              <div className="w-16 h-16 bg-[#d4a574] rounded-lg flex items-center justify-center mx-auto mb-6">
-                <svg className="w-8 h-8 text-[#001a2e]" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold text-white mb-3">Excelência</h3>
-              <p className="text-gray-300">
-                Atendimento de qualidade e soluções personalizadas
-              </p>
+            {/* Testimonial Card 2 */}
+            <div className="bg-white/5 border border-white/10 p-8 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300">
+              <p className="text-gray-300 italic mb-6">"Processo de compra transparente e sem complicações. A assessoria jurídica fez toda a diferença para a minha segurança. Recomendo fortemente!"</p>
+              <p className="font-bold text-white">Marcos Andrade</p>
+              <p className="text-sm text-[#d4a574]">Cliente Satisfeito</p>
             </div>
-
-            {/* Feature 3 */}
-            <div className="text-center">
-              <div className="w-16 h-16 bg-[#d4a574] rounded-lg flex items-center justify-center mx-auto mb-6">
-                <svg className="w-8 h-8 text-[#001a2e]" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold text-white mb-3">Segurança</h3>
-              <p className="text-gray-300">
-                Transações seguras e documentação completa
-              </p>
+            {/* Testimonial Card 3 */}
+            <div className="bg-white/5 border border-white/10 p-8 rounded-lg text-center hover:-translate-y-2 transition-transform duration-300">
+              <p className="text-gray-300 italic mb-6">"Vender meu apartamento foi muito mais rápido do que eu esperava. A avaliação foi justa e a equipe cuidou de toda a burocracia. Excelente!"</p>
+              <p className="font-bold text-white">Juliana Lima</p>
+              <p className="text-sm text-[#d4a574]">Cliente Satisfeita</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="py-20 bg-gradient-to-b from-[#0a2d4d] to-[#001a2e]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl font-bold text-white mb-4">Fale Conosco</h2>
+          <p className="text-gray-300 text-lg mb-10">
+            Tem alguma dúvida ou quer iniciar sua busca pelo imóvel ideal? Envie-nos uma mensagem.
+          </p>
+          <form className="space-y-6 max-w-2xl mx-auto">
+            <div className="flex flex-col sm:flex-row gap-6">
+              <input
+                type="text"
+                placeholder="Seu nome"
+                className="w-full px-4 py-3 bg-white/5 border border-white/10 text-white rounded-lg focus:outline-none focus:border-[#d4a574] transition-colors"
+              />
+              <input
+                type="email"
+                placeholder="Seu melhor email"
+                className="w-full px-4 py-3 bg-white/5 border border-white/10 text-white rounded-lg focus:outline-none focus:border-[#d4a574] transition-colors"
+              />
+            </div>
+            <textarea
+              placeholder="Sua mensagem..."
+              rows={5}
+              className="w-full px-4 py-3 bg-white/5 border border-white/10 text-white rounded-lg focus:outline-none focus:border-[#d4a574] transition-colors resize-none"
+            />
+            <button
+              type="submit"
+              className="group inline-flex items-center justify-center w-full sm:w-auto gap-3 px-8 py-3 border border-[#d4a574] text-[#d4a574] rounded-lg font-bold hover:bg-[#d4a574]/10 backdrop-blur-sm transition-all duration-300"
+            >
+              Enviar Mensagem
+              <Send size={20} />
+            </button>
+          </form>
         </div>
       </section>
     </main>

@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { Bed, Bath, Square } from 'lucide-react'
 
 interface Property {
@@ -13,40 +12,40 @@ interface Property {
 
 interface PropertyCardProps {
   property: Property
+  onClick: () => void
 }
 
-export default function PropertyCard({ property }: PropertyCardProps) {
+export default function PropertyCard({ property, onClick }: PropertyCardProps) {
   return (
-    <Link href={`/imoveis/${property.id}`}>
-      <div className="group cursor-pointer overflow-hidden rounded-lg bg-[#0a2d4d] hover:shadow-xl transition-all duration-300">
+      <div onClick={onClick} className="group cursor-pointer overflow-hidden rounded-lg bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/10 hover:-translate-y-1 transition-all duration-300">
         {/* Image Container */}
-        <div className="relative overflow-hidden h-48">
+        <div className="relative overflow-hidden h-52">
           <img
             src={property.image || "/placeholder.svg"}
             alt={property.name}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#001a2e] via-transparent to-transparent opacity-0 group-hover:opacity-60 transition-opacity duration-300" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+          <div className="absolute top-4 right-4 px-3 py-1.5 bg-black/40 backdrop-blur-sm border border-white/20 rounded-lg text-white text-sm font-semibold">
+            {property.price}
+          </div>
         </div>
 
         {/* Content */}
-        <div className="p-6">
-          <h3 className="text-xl font-bold text-white mb-2 group-hover:text-[#d4a574] transition-colors">
+        <div className="p-5">
+          <h3 className="text-lg font-semibold text-white mb-3 truncate group-hover:text-[#d4a574] transition-colors">
             {property.name}
           </h3>
-          <p className="text-[#d4a574] font-bold text-lg mb-4">
-            {property.price}
-          </p>
 
           {/* Features */}
-          <div className="flex gap-4 text-gray-300 text-sm border-t border-[#1a4d6d] pt-4">
+          <div className="flex justify-between items-center text-gray-400 text-xs border-t border-white/10 pt-4">
             <div className="flex items-center gap-1">
-              <Bed size={16} />
-              <span>{property.bedrooms} quartos</span>
+              <Bed size={14} className="text-[#d4a574]" />
+              <span>{property.bedrooms} Qts.</span>
             </div>
             <div className="flex items-center gap-1">
-              <Bath size={16} />
-              <span>{property.bathrooms} banheiros</span>
+              <Bath size={14} className="text-[#d4a574]" />
+              <span>{property.bathrooms} Ban.</span>
             </div>
             <div className="flex items-center gap-1">
               <Square size={16} />
@@ -55,6 +54,5 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           </div>
         </div>
       </div>
-    </Link>
   )
 }

@@ -8,53 +8,26 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 bg-[#001a2e] border-b border-[#0a2d4d]">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-linear-to-b from-black/60 to-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 flex items-center justify-center">
-              <svg viewBox="0 0 120 120" className="w-full h-full">
-                {/* Hexagon outline */}
-                <path
-                  d="M 60 10 L 100 35 L 100 85 L 60 110 L 20 85 L 20 35 Z"
-                  fill="none"
-                  stroke="#d4a574"
-                  strokeWidth="3"
-                />
-                {/* House roof */}
-                <path
-                  d="M 40 65 L 60 45 L 80 65"
-                  fill="none"
-                  stroke="#d4a574"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                {/* House body */}
-                <rect x="40" y="65" width="40" height="35" fill="none" stroke="#d4a574" strokeWidth="3" />
-                {/* Door */}
-                <rect x="55" y="80" width="10" height="20" fill="none" stroke="#d4a574" strokeWidth="2" />
-              </svg>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-bold text-[#d4a574]">RS</span>
-              <span className="text-xs text-[#d4a574] font-semibold tracking-wide">IMOBILIÁRIA</span>
-            </div>
+          <Link href="/">
+            <img src="/logoimobiliaria.png" alt="Logo" className="h-28 w-auto mt-6" />
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            <Link href="/" className="text-white hover:text-[#d4a574] transition-colors font-medium">
+            <Link href="/" className="relative text-white font-medium after:absolute after:bg-[#d4a574] after:bottom- after:left-0 after:h-0.5 after:w-full after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-300">
               Início
             </Link>
-            <Link href="/imoveis" className="text-white hover:text-[#d4a574] transition-colors font-medium">
+            <Link href="/imoveis" className="relative text-white font-medium after:absolute after:bg-[#d4a574] after:bottom after:left-0 after:h-0.5 after:w-full after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-300">
               Imóveis
             </Link>
-            <Link href="/sobre" className="text-white hover:text-[#d4a574] transition-colors font-medium">
+            <Link href="/sobre" className="relative text-white font-medium after:absolute after:bg-[#d4a574] after:bottom after:left-0 after:h-0.5 after:w-full after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-300">
               Sobre
             </Link>
-            <Link href="/contato" className="text-white hover:text-[#d4a574] transition-colors font-medium">
+            <Link href="/contato" className="relative text-white font-medium after:absolute after:bg-[#d4a574] after:bottom after:left-0 after:h-0.5 after:w-full after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-300">
               Contato
             </Link>
           </nav>
