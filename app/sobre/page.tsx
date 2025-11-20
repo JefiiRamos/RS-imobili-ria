@@ -40,7 +40,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Values Section */}
+      {/* Values Sectio */}
       <section className="py-20 bg-gradient-to-b from-[#001a2e] to-[#0a2d4d]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl font-bold text-white mb-12 text-center">Nossos Valores</h2>
