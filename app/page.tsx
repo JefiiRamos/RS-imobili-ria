@@ -52,7 +52,7 @@ export default function Home() {
     <main className="min-h-screen">
       <PropertyModal property={selectedProperty} onClose={() => setSelectedProperty(null)} />
 
-      {/* Hero Section */}
+     
       <section
   className="relative bg-cover bg-center text-white h-screen flex items-center"
   style={{ backgroundImage: 'url("/house.jpg")' }}
