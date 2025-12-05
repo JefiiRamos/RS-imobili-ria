@@ -5,15 +5,22 @@ const globalForPrisma = globalThis as unknown as {
   prisma?: PrismaClient
 }
 
-export const prisma =
-  globalForPrisma.prisma ||
-  new PrismaClient({
-    log: ['error', 'warn'],
-  })
+let prismaInstance: PrismaClient
 
-if (process.env.NODE_ENV !== 'production') {
-  globalForPrisma.prisma = prisma
+if (process.env.NODE_ENV === 'production') {
+  prismaInstance = new PrismaClient({
+    log: ['error'],
+  })
+} else {
+  if (!globalForPrisma.prisma) {
+    globalForPrisma.prisma = new PrismaClient({
+      log: ['error', 'warn'],
+    })
+  }
+  prismaInstance = globalForPrisma.prisma
 }
+
+export const prisma = prismaInstance
 
 
 

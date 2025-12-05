@@ -56,16 +56,24 @@ function extractImageUrls(p: any): string[] {
 }
 
 export default async function FeaturedPropertiesSection() {
-  const products = await prisma.product.findMany({
-    where: {
-      status: 'ACTIVE',
-      isPublic: true,
-    },
-    orderBy: {
-      createdAt: 'desc',
-    },
-    take: 4,
-  })
+  let products = []
+  
+  try {
+    products = await prisma.product.findMany({
+      where: {
+        status: 'ACTIVE',
+        isPublic: true,
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+      take: 4,
+    })
+  } catch (error) {
+    console.error('Erro ao buscar imóveis:', error)
+    // Em caso de erro, retorna array vazio para não quebrar o build
+    products = []
+  }
 
   const properties: FeaturedProperty[] = products.map((p) => {
     const images = extractImageUrls(p)
@@ -96,7 +104,13 @@ export default async function FeaturedPropertiesSection() {
           </p>
         </div>
 
-        <FeaturedPropertiesGrid properties={properties} />
+        {properties.length > 0 ? (
+          <FeaturedPropertiesGrid properties={properties} />
+        ) : (
+          <div className="text-center py-12">
+            <p className="text-gray-400">Nenhum imóvel em destaque no momento.</p>
+          </div>
+        )}
 
         <div className="mt-12 text-center">
           <Link
