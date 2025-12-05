@@ -1,58 +1,11 @@
-'use client'
-
-import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Send } from 'lucide-react'
-import PropertyCard from '@/components/property-card'
-import PropertyModal from '@/components/property-modal'
-
-const featuredProperties = [
-  {
-    id: 1,
-    name: 'Residência Alameda',
-    price: 'R$ 1.200.000',
-    image: '/modern-house-with-pool-alameda.jpg',
-    bedrooms: 4,
-    bathrooms: 3,
-    area: 350,
-  },
-  {
-    id: 2,
-    name: 'Apartamento Central',
-    price: 'R$ 850.000',
-    image: '/luxury-apartment-downtown.jpg',
-    bedrooms: 3,
-    bathrooms: 2,
-    area: 200,
-  },
-  {
-    id: 3,
-    name: 'Cobertura VistaMar',
-    price: 'R$ 2.500.000',
-    image: '/luxury-penthouse-ocean-view.jpg',
-    bedrooms: 5,
-    bathrooms: 4,
-    area: 450,
-  },
-  {
-    id: 4,
-    name: 'Casa Moderna',
-    price: 'R$ 1.500.000',
-    image: '/contemporary-house-architecture.jpg',
-    bedrooms: 4,
-    bathrooms: 3,
-    area: 380,
-  },
-]
+import FeaturedPropertiesSection from './_components/featured-properties-section'
 
 export default function Home() {
-  const [selectedProperty, setSelectedProperty] = useState(null)
 
   return (
     <main className="min-h-screen">
-      <PropertyModal property={selectedProperty} onClose={() => setSelectedProperty(null)} />
-
-     
       <section
   className="relative bg-cover bg-center text-white h-screen flex items-center"
   style={{ backgroundImage: 'url("/house.jpg")' }}
@@ -80,33 +33,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Properties Section */}
-      <section className="py-20 bg-gradient-to-b from-black to-[#001a2e]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12 text-center">
-            <h2 className="text-4xl font-bold text-white mb-4 animate-fade-in-up">Imóveis em Destaque</h2>
-            <p className="text-gray-300 text-lg">
-              Confira nossa seleção de propriedades premium
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredProperties.map((property) => (
-              <PropertyCard key={property.id} property={property} onClick={() => setSelectedProperty(property as any)} />
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link
-              href="/imoveis"
-              className="group inline-flex items-center gap-3 px-8 py-3 border border-[#d4a574] text-[#d4a574] rounded-lg font-bold hover:bg-[#d4a574]/10 backdrop-blur-sm transition-all duration-300"
-            >
-              Ver todos os imóveis
-              <ArrowRight size={20} />
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Featured Properties Section puxada do banco */}
+      <FeaturedPropertiesSection />
 
       {/* Testimonials Section */}
       <section className="py-20 bg-gradient-to-b from-[#001a2e] to-[#0a2d4d]">

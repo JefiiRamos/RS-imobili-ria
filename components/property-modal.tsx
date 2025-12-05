@@ -5,7 +5,7 @@ import { X, Bed, Bath, Square, MapPin, ArrowRight } from 'lucide-react'
 import { useEffect, useState, useMemo } from 'react'
 
 interface Property {
-  id: number
+  id: string | number
   name: string
   price: string
   image: string
@@ -14,6 +14,8 @@ interface Property {
   area: number
   type?: string
   location?: string
+  description?: string | null
+  galleryImages?: string[]
 }
 
 interface PropertyModalProps {
@@ -30,6 +32,25 @@ export default function PropertyModal({ property, onClose }: PropertyModalProps)
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
+  const images = useMemo(() => {
+    if (!property) return [] as string[]
+
+    const srcs: string[] = []
+
+    if (property.image) srcs.push(property.image)
+    if (property.galleryImages && property.galleryImages.length > 0) {
+      for (const img of property.galleryImages) {
+        if (img && !srcs.includes(img)) srcs.push(img)
+      }
+    }
+
+    if (srcs.length === 0) {
+      srcs.push('/placeholder.jpg')
+    }
+
+    return srcs
+  }, [property])
+
   const handleNextImage = () => {
     setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length)
   }
@@ -37,9 +58,6 @@ export default function PropertyModal({ property, onClose }: PropertyModalProps)
   const handlePrevImage = () => {
     setCurrentImageIndex((prevIndex) => (prevIndex - 1 + images.length) % images.length)
   }
-
-  // Simulação de galeria de imagens
-  const images = property ? [property.image, '/placeholder.svg?key=gallery1', '/placeholder.svg?key=gallery2', '/placeholder.svg?key=gallery3'] : []
 
 
   useEffect(() => {
@@ -113,7 +131,11 @@ export default function PropertyModal({ property, onClose }: PropertyModalProps)
               {property.location && <div className="flex items-center gap-2"><MapPin size={20} className="text-[#d4a574]" /><span>{property.location}</span></div>}
             </div>
 
-            <p className="text-gray-300 leading-relaxed">Descrição detalhada do imóvel. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod, nisl vitae ultricies lacinia, nisl nisl aliquam nisl, eget aliquam nisl nisl sit amet nisl. Sed euismod, nisl vitae ultricies lacinia, nisl nisl aliquam nisl, eget aliquam nisl nisl sit amet nisl.</p>
+            <p className="text-gray-300 leading-relaxed">
+              {property.description && property.description.trim().length > 0
+                ? property.description
+                : 'Descrição detalhada do imóvel em breve.'}
+            </p>
 
             <div className="mt-8">
               <Link

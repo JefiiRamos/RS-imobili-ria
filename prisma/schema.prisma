@@ -1,0 +1,540 @@
+// prisma/schema.prisma
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "mysql"
+    url      = env("DATABASE_URL")
+}
+
+enum Role {
+    ADMIN
+    DESIGNER
+    CUSTOMER
+}
+
+enum ProductStatus {
+    DRAFT
+    ACTIVE
+    ARCHIVED
+}
+
+enum AssetType {
+    IMAGE
+    PSD
+    AI
+    SVG
+    FONT
+    VIDEO
+    ZIP
+    OTHER
+    PNG
+}
+
+enum BillingPeriod {
+    MONTHLY
+    YEARLY
+}
+
+enum SubscriptionStatus {
+    TRIALING
+    ACTIVE
+    PAST_DUE
+    CANCELED
+    INACTIVE
+}
+
+enum PaymentMethod {
+    CARD
+    PIX
+    BOLETO
+}
+
+enum Provider {
+    MERCADO_PAGO
+    PAGBANK
+    OTHER
+}
+
+enum OrderType {
+    SUBSCRIPTION_INITIAL
+    RENEWAL
+    ONE_OFF
+}
+
+enum OrderStatus {
+    PENDING
+    PAID
+    CANCELED
+    REFUNDED
+}
+
+enum InvoiceStatus {
+    OPEN
+    PAID
+    VOID
+    CANCELED
+}
+
+enum PaymentStatus {
+    PENDING
+    APPROVED
+    DECLINED
+    REFUNDED
+    CHARGED_BACK
+}
+
+enum EntitlementSource {
+    SUBSCRIPTION
+    MANUAL
+    ORDER
+}
+
+enum WebhookStatus {
+    RECEIVED
+    PROCESSED
+    FAILED
+}
+
+enum OrderItemType {
+    PLAN
+    PRODUCT
+}
+
+model User {
+    id        String   @id @default(cuid())
+    email     String   @unique
+    name      String?
+    cpf       String?  @unique
+    password  String?
+    role      Role     @default(CUSTOMER)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    subscriptions Subscription[]
+    orders        Order[]
+    entitlements  UserEntitlement[]
+    customerLinks CustomerProvider[]
+    Account       Account[]
+    Session       Session[]
+    downloadLogs  DownloadLog[]
+    accessLogs    AccessLog[]
+}
+
+model Category {
+    id          String   @id @default(cuid())
+    name        String
+    slug        String   @unique
+    description String?
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+
+    products ProductCategory[]
+}
+
+model Product {
+    id          String        @id @default(cuid())
+    name        String
+    slug        String        @unique
+    description String?       @db.LongText
+    status      ProductStatus @default(DRAFT)
+    isPublic    Boolean       @default(false)
+    userId      String?
+    refNumber   Int           @unique @default(autoincrement()) @map("ref_number") // Número de referência do produto
+
+    // Campos para imagens
+    mainImage String? @db.LongText // URL ou base64 da imagem principal
+    img       String? @db.LongText // URL da primeira imagem
+    img2      String? @db.LongText // URL da segunda imagem
+    images    Json? // Array de imagens adicionais [{"url": "...", "label": "..."}]
+
+    // Campos para arquivos de download
+    arquivoPdf String? @db.LongText // URL do arquivo PDF
+    arquivoPng String? @db.LongText // URL do arquivo PNG
+
+    // Campo para link do Canvas
+    linkCanvas String? @db.LongText // Link do Canvas
+
+    
+    calendarBlocks Json?    @map("calendar_blocks")
+    // Campos específicos para imóveis
+    price          Decimal? // Preço do imóvel
+    location       String? // Endereço completo
+    beds           Int? // Número de quartos
+    baths          Int? // Número de banheiros
+    suites         Int? // Número de suítes
+    guestsCapacity Int? // Capacidade máxima de hóspedes
+    bedsDescription String? // Descrição das camas (ex.: 3 casal, 4 solteiro, 1 beliche)
+    sqft           Int? // Área em m²
+    garage         Int? // Número de garagens
+    yearBuilt      Int? // Ano de construção
+    propertyType   String? // Tipo: Casa, Apartamento, etc.
+    propertyStatus String? // Status: À venda, Para alugar, etc.
+    amenities      Json? // Comodidades (lista de strings ou objetos). Ex.: ["Ar-condicionado", "Wi-Fi", "Piscina"] ou [{"name":"Ar-condicionado"}]
+    coordinates    Json? // Coordenadas geográficas {"lat": -23.5613, "lng": -46.6558}
+    videos         Json? // Vídeos do imóvel [{"url": "...", "label": "...", "type": "upload|youtube|vimeo"}]
+    phone          String? // Telefone de contato
+    ownerName      String? // Nome do proprietário
+
+    metadata  Json?
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    categories      ProductCategory[]
+    assets          DesignAsset[]
+    plans           PlanProduct[]
+    entitlements    UserEntitlement[]
+    orderItems      OrderItem[]
+    contactMessages ContactMessage[]
+    downloadLogs    DownloadLog[]
+}
+
+model ProductCategory {
+    product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+    productId  String
+    category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+    categoryId String
+
+    @@id([productId, categoryId])
+    @@index([categoryId])
+}
+
+model DesignAsset {
+    id         String    @id @default(cuid())
+    product    Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+    productId  String
+    label      String?
+    uri        String
+    type       AssetType
+    sizeBytes  BigInt?
+    width      Int?
+    height     Int?
+    checksum   String?
+    previewUri String?
+    createdAt  DateTime  @default(now())
+
+    @@index([productId])
+}
+
+model Plan {
+    id                   String        @id @default(cuid())
+    name                 String
+    slug                 String        @unique
+    description          String?
+    billingPeriod        BillingPeriod
+    priceCents           Int
+    currency             String        @default("BRL")
+    active               Boolean       @default(true)
+    trialDays            Int           @default(0)
+    // Limites de download
+    maxDownloadsPerMonth Int? // Máximo de downloads por mês
+    maxDownloadsPerDay   Int? // Máximo de downloads por dia
+    metadata             Json?
+    createdAt            DateTime      @default(now())
+    updatedAt            DateTime      @updatedAt
+
+    products      PlanProduct[]
+    subscriptions Subscription[]
+    orderItems    OrderItem[]
+}
+
+model PlanProduct {
+    plan      Plan    @relation(fields: [planId], references: [id], onDelete: Cascade)
+    planId    String
+    product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+    productId String
+
+    @@id([planId, productId])
+    @@index([productId])
+}
+
+model Subscription {
+    id                     String             @id @default(cuid())
+    user                   User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+    userId                 String
+    plan                   Plan               @relation(fields: [planId], references: [id], onDelete: Restrict)
+    planId                 String
+    status                 SubscriptionStatus @default(TRIALING)
+    paymentMethod          PaymentMethod
+    provider               Provider
+    providerSubscriptionId String?
+    startAt                DateTime           @default(now())
+    currentPeriodStart     DateTime
+    currentPeriodEnd       DateTime
+    cancelAtPeriodEnd      Boolean            @default(false)
+    canceledAt             DateTime?
+    metadata               Json?
+    createdAt              DateTime           @default(now())
+    updatedAt              DateTime           @updatedAt
+
+    orders       Order[]
+    entitlements UserEntitlement[]
+
+    @@unique([provider, providerSubscriptionId])
+    @@index([userId])
+    @@index([planId])
+    @@index([status])
+    @@index([currentPeriodEnd])
+}
+
+model Order {
+    id               String        @id @default(cuid())
+    user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+    userId           String
+    subscription     Subscription? @relation(fields: [subscriptionId], references: [id])
+    subscriptionId   String?
+    type             OrderType
+    status           OrderStatus   @default(PENDING)
+    totalAmountCents Int
+    currency         String        @default("BRL")
+    provider         Provider
+    providerOrderId  String?
+    createdAt        DateTime      @default(now())
+    updatedAt        DateTime      @updatedAt
+
+    items        OrderItem[]
+    invoices     Invoice[]
+    entitlements UserEntitlement[]
+
+    @@unique([provider, providerOrderId])
+    @@index([userId])
+    @@index([subscriptionId])
+    @@index([status])
+    @@index([provider])
+}
+
+model OrderItem {
+    id              String        @id @default(cuid())
+    order           Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+    orderId         String
+    itemType        OrderItemType
+    planId          String?
+    productId       String?
+    quantity        Int           @default(1)
+    unitAmountCents Int
+    subtotalCents   Int
+
+    plan    Plan?    @relation(fields: [planId], references: [id])
+    product Product? @relation(fields: [productId], references: [id])
+
+    @@index([orderId])
+    @@index([planId])
+    @@index([productId])
+}
+
+model Invoice {
+    id                String        @id @default(cuid())
+    order             Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+    orderId           String
+    provider          Provider
+    status            InvoiceStatus @default(OPEN)
+    dueDate           DateTime?
+    pdfUrl            String?
+    linhaDigitavel    String?
+    pixQrCode         String?
+    pixCopiaCola      String?
+    providerInvoiceId String?
+    createdAt         DateTime      @default(now())
+    updatedAt         DateTime      @updatedAt
+
+    payments Payment[]
+
+    @@unique([provider, providerInvoiceId])
+    @@index([orderId])
+    @@index([status])
+    @@index([provider])
+}
+
+model Payment {
+    id                String        @id @default(cuid())
+    invoice           Invoice       @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+    invoiceId         String
+    provider          Provider
+    method            PaymentMethod
+    status            PaymentStatus @default(PENDING)
+    amountCents       Int
+    paidAt            DateTime?
+    providerPaymentId String?
+    providerRaw       Json?
+    createdAt         DateTime      @default(now())
+    updatedAt         DateTime      @updatedAt
+
+    webhookEvents WebhookEvent[]
+
+    @@unique([provider, providerPaymentId])
+    @@index([invoiceId])
+    @@index([status])
+    @@index([provider])
+}
+
+model UserEntitlement {
+    id             String            @id @default(cuid())
+    user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+    userId         String
+    product        Product           @relation(fields: [productId], references: [id], onDelete: Cascade)
+    productId      String
+    source         EntitlementSource
+    subscription   Subscription?     @relation(fields: [subscriptionId], references: [id])
+    subscriptionId String?
+    order          Order?            @relation(fields: [orderId], references: [id])
+    orderId        String?
+    expiresAt      DateTime?
+    createdAt      DateTime          @default(now())
+    updatedAt      DateTime          @updatedAt
+
+    @@unique([userId, productId, source, subscriptionId, orderId])
+    @@index([userId])
+    @@index([productId])
+}
+
+// Novo modelo para rastrear downloads
+model DownloadLog {
+    id        String    @id @default(cuid())
+    user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+    userId    String
+    product   Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+    productId String
+    assetType AssetType // Tipo do arquivo baixado (PSD, AI, SVG, etc.)
+    fileSize  BigInt? // Tamanho do arquivo em bytes
+    ipAddress String? // IP do usuário (opcional, para auditoria)
+    userAgent String? // User agent do navegador (opcional, para auditoria)
+    createdAt DateTime  @default(now())
+
+    @@index([userId])
+    @@index([productId])
+    @@index([createdAt])
+    @@index([userId, createdAt]) // Para consultas de downloads por período
+}
+
+model WebhookEvent {
+    id               String        @id @default(cuid())
+    provider         Provider
+    eventType        String
+    providerEventId  String?
+    status           WebhookStatus @default(RECEIVED)
+    signatureValid   Boolean       @default(false)
+    payloadHash      String?
+    headers          Json?
+    payload          Json
+    relatedPayment   Payment?      @relation(fields: [relatedPaymentId], references: [id])
+    relatedPaymentId String?
+    processedAt      DateTime?
+    createdAt        DateTime      @default(now())
+
+    @@unique([provider, providerEventId])
+    @@index([provider])
+    @@index([status])
+}
+
+model CustomerProvider {
+    id                 String   @id @default(cuid())
+    user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    userId             String
+    provider           Provider
+    providerCustomerId String
+    createdAt          DateTime @default(now())
+
+    @@unique([provider, providerCustomerId])
+    @@index([userId, provider])
+}
+
+model Account {
+    id                String  @id @default(cuid())
+    userId            String
+    type              String
+    provider          String
+    providerAccountId String
+    refresh_token     String?
+    access_token      String?
+    expires_at        Int?
+    token_type        String?
+    scope             String?
+    id_token          String?
+    session_state     String?
+
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@unique([provider, providerAccountId])
+    @@index([userId])
+}
+
+model Session {
+    id           String   @id @default(cuid())
+    sessionToken String   @unique
+    userId       String
+    expires      DateTime
+
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@index([userId])
+}
+
+model VerificationToken {
+    identifier String
+    token      String   @unique
+    expires    DateTime
+
+    @@unique([identifier, token])
+}
+
+model AccessLog {
+    id          Int        @id @default(autoincrement())
+    userId      String? // <-- precisa ser String para casar com User.id
+    ip          String
+    city        String?
+    browser     String     @default("Other")
+    deviceType  DeviceType
+    isIphone    Boolean    @default(false)
+    createdAt   DateTime   @default(now())
+    deviceBrand String?
+    deviceModel String?
+
+    user User? @relation(fields: [userId], references: [id])
+
+    @@index([userId], map: "AccessLog_userId_idx")
+}
+
+model Supporters {
+    id          String   @id @default(cuid())
+    userId      String? // <-- precisa ser String para casar com User.id
+    name        String
+    profession  String? // Profissão do prestador de serviço
+    description String?  @db.LongText // Descrição do profissional
+    phone       String? // Telefone de contato
+    img         String?  @db.LongText // URL da primeira imagem
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+}
+
+enum DeviceType {
+    MOBILE
+    DESKTOP
+}
+
+model ContactMessage {
+    id         String   @id @default(cuid())
+    name       String
+    message    String
+    phone      String?
+    propertyId String?
+    property   Product? @relation(fields: [propertyId], references: [id])
+    createdAt  DateTime @default(now())
+    updatedAt  DateTime @updatedAt
+}
+
+model Boat {
+    id          String   @id @default(cuid())
+    name        String
+    type        String // Tipo: Lancha de Luxo, Iate de Luxo, etc.
+    description String?  @db.LongText
+    mainImage   String?  @db.LongText // URL da imagem principal
+    images      Json? // Array de imagens [{"url": "...", "label": "..."}]
+    phone       String? // Telefone de contato
+    capacity    String? // Capacidade (ex: 8 pessoas)
+    price       String? // Preço (ex: R$ 800/dia)
+    status      String   @default("ACTIVE") // ACTIVE, INACTIVE, RENTED
+    userId      String? // ID do usuário que cadastrou
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+}
