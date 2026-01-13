@@ -7,6 +7,12 @@ const globalForPrisma = globalThis as unknown as {
 
 let prismaInstance: PrismaClient
 
+// Verifica se a DATABASE_URL está configurada
+if (!process.env.DATABASE_URL) {
+  console.error('❌ DATABASE_URL não está configurada no arquivo .env')
+  console.error('Por favor, adicione: DATABASE_URL="mysql://usuario:senha@host:porta/banco"')
+}
+
 if (process.env.NODE_ENV === 'production') {
   prismaInstance = new PrismaClient({
     log: ['error'],
