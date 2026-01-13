@@ -1,41 +1,38 @@
 /**
  * Função para construir a URL completa da imagem
- * Se a imagem já for uma URL completa (http/https), retorna como está
- * Caso contrário, adiciona o caminho base das imagens
+ * As imagens são armazenadas localmente em public/uploads/imoveis/
+ * O banco armazena apenas o nome do arquivo (ex: "imovel-1-188d0d8bedf94f8f818a34adea5e583e.jpg")
  */
 export function getImageUrl(imagePath: string | null | undefined): string {
-  if (!imagePath) {
+  if (!imagePath || imagePath.trim() === '') {
     return '/placeholder.jpg'
   }
 
-  // Se já for uma URL completa, retorna como está
-  if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
-    return imagePath
+  const trimmedPath = imagePath.trim()
+
+  // Se já for uma URL completa (http/https), retorna como está
+  if (trimmedPath.startsWith('http://') || trimmedPath.startsWith('https://')) {
+    return trimmedPath
   }
 
-  // Pega o caminho base das imagens da variável de ambiente
-  // NEXT_PUBLIC_* funciona tanto no servidor quanto no cliente
-  const baseUrl = 
-    (typeof process !== 'undefined' && process.env.NEXT_PUBLIC_IMAGES_BASE_URL) ||
-    ''
-
-  // Se tiver baseUrl configurado, constrói a URL completa
-  if (baseUrl) {
-    // Remove barra final do baseUrl se existir
-    const cleanBaseUrl = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl
-    // Remove barra inicial da imagePath se existir
-    const cleanImagePath = imagePath.startsWith('/') ? imagePath.slice(1) : imagePath
-    return `${cleanBaseUrl}/${cleanImagePath}`
+  // Se já começar com /uploads/imoveis/, retorna como está
+  if (trimmedPath.startsWith('/uploads/imoveis/')) {
+    return trimmedPath
   }
 
-  // Se não tiver baseUrl configurado:
-  // - Se já começar com /, retorna como está (assume que está em /public)
-  // - Caso contrário, adiciona / no início
-  if (imagePath.startsWith('/')) {
-    return imagePath
+  // Se já começar com /uploads/, retorna como está (outros tipos de upload)
+  if (trimmedPath.startsWith('/uploads/')) {
+    return trimmedPath
   }
 
-  return `/${imagePath}`
+  // Se já começar com /, pode ser outro arquivo em /public (ex: /placeholder.jpg)
+  if (trimmedPath.startsWith('/')) {
+    return trimmedPath
+  }
+
+  // Se for apenas o nome do arquivo (ex: "imovel-1-188d0d8bedf94f8f818a34adea5e583e.jpg" ou "capa-imovel-1.jpg")
+  // Constrói o caminho para /img/img-imoveis/ (onde as imagens realmente estão)
+  return `/img/img-imoveis/${trimmedPath}`
 }
 
 /**

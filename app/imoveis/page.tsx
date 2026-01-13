@@ -59,12 +59,20 @@ export default async function PropertiesPage() {
         },
       })
 
-      // Agrupar fotos por imóvel
+      // Agrupar fotos por imóvel - priorizar capa se existir
       fotos.forEach((foto) => {
         if (foto.idImovel) {
           const existing = fotosMap.get(foto.idImovel) || []
           if (foto.img) {
-            existing.push(getImageUrl(foto.img))
+            const imageUrl = getImageUrl(foto.img)
+            // Se for capa (capa === '1' ou capa === 1), adicionar no início
+            // Caso contrário, adicionar no final
+            const isCapa = foto.capa === '1' || foto.capa === 1 || foto.capa === 'S' || foto.capa === 's'
+            if (isCapa) {
+              existing.unshift(imageUrl) // Adiciona no início
+            } else {
+              existing.push(imageUrl) // Adiciona no final
+            }
           }
           fotosMap.set(foto.idImovel, existing)
         }

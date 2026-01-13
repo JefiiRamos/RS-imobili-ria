@@ -12,7 +12,17 @@ const nextConfig = {
             hostname: new URL(process.env.IMAGES_BASE_URL).hostname,
           },
         ]
-      : [],
+      : [
+          // Permitir imagens de qualquer origem quando não houver URL base configurada
+          {
+            protocol: 'http',
+            hostname: '**',
+          },
+          {
+            protocol: 'https',
+            hostname: '**',
+          },
+        ],
   },
   async rewrites() {
     // Se tiver uma URL base de imagens configurada, faz rewrite

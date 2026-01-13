@@ -1,4 +1,7 @@
+'use client'
+
 import { Bed, Bath, Square } from 'lucide-react'
+import { useState, useEffect } from 'react'
 
 interface Property {
   id: number
@@ -16,14 +19,36 @@ interface PropertyCardProps {
 }
 
 export default function PropertyCard({ property, onClick }: PropertyCardProps) {
+  const [imageError, setImageError] = useState(false)
+  const [imageSrc, setImageSrc] = useState(property.image || "/placeholder.jpg")
+
+  // Atualiza a imagem quando a propriedade mudar
+  useEffect(() => {
+    if (property.image) {
+      setImageSrc(property.image)
+      setImageError(false)
+    } else {
+      setImageSrc("/placeholder.jpg")
+    }
+  }, [property.image])
+
+  const handleImageError = () => {
+    if (!imageError && imageSrc !== "/placeholder.jpg") {
+      setImageError(true)
+      setImageSrc("/placeholder.jpg")
+    }
+  }
+
   return (
       <div onClick={onClick} className="group cursor-pointer overflow-hidden rounded-lg bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/10 hover:-translate-y-1 transition-all duration-300">
         {/* Image Container */}
-        <div className="relative overflow-hidden h-52">
+        <div className="relative overflow-hidden h-52 bg-gray-800">
           <img
-            src={property.image || "/placeholder.svg"}
+            src={imageSrc}
             alt={property.name}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onError={handleImageError}
+            loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
           <div className="absolute top-4 right-4 px-3 py-1.5 bg-black/40 backdrop-blur-sm border border-white/20 rounded-lg text-white text-sm font-semibold">
