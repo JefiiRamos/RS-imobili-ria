@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
+import { getImageUrl } from '@/lib/image-utils'
 import FeaturedPropertiesGrid, {
   FeaturedProperty,
 } from './featured-properties-grid'
@@ -24,71 +25,88 @@ function formatPrice(value: any): string {
   })
 }
 
-function extractImageUrls(p: any): string[] {
-  const urls: string[] = []
-
-  if (p.mainImage) urls.push(p.mainImage as string)
-  if (p.img && p.img !== p.mainImage) urls.push(p.img as string)
-  if (p.img2 && p.img2 !== p.mainImage && p.img2 !== p.img)
-    urls.push(p.img2 as string)
-
-  if (p.images) {
-    try {
-      const parsed = Array.isArray(p.images) ? p.images : JSON.parse(p.images as any)
-      for (const item of parsed) {
-        if (!item) continue
-        if (typeof item === 'string') {
-          urls.push(item)
-        } else if (typeof item === 'object' && item.url) {
-          urls.push(item.url as string)
-        }
-      }
-    } catch {
-      // JSON inválido, ignora
-    }
-  }
-
-  if (urls.length === 0) {
-    urls.push('/placeholder.jpg')
-  }
-
-  return Array.from(new Set(urls))
-}
-
 export default async function FeaturedPropertiesSection() {
-  let products = []
+  let imoveis = []
+  let fotosMap = new Map<number, string[]>()
   
   try {
-    products = await prisma.product.findMany({
+    // Buscar imóveis em destaque
+    imoveis = await prisma.imoveis.findMany({
       where: {
-        status: 'ACTIVE',
-        isPublic: true,
+        destaque: '1', // Imóveis em destaque
+        status: {
+          not: 'Inativo', // Excluir inativos
+        },
       },
       orderBy: {
-        createdAt: 'desc',
+        data_cad: 'desc',
       },
       take: 4,
     })
+
+    // Buscar todas as fotos dos imóveis encontrados
+    if (imoveis.length > 0) {
+      const imovelIds = imoveis.map((i) => i.idImovel)
+      const fotos = await prisma.fotos_imovel.findMany({
+        where: {
+          idImovel: {
+            in: imovelIds,
+          },
+        },
+        orderBy: {
+          idFotos: 'asc',
+        },
+      })
+
+      // Agrupar fotos por imóvel
+      fotos.forEach((foto) => {
+        if (foto.idImovel) {
+          const existing = fotosMap.get(foto.idImovel) || []
+          if (foto.img) {
+            existing.push(getImageUrl(foto.img))
+          }
+          fotosMap.set(foto.idImovel, existing)
+        }
+      })
+    }
   } catch (error) {
     console.error('Erro ao buscar imóveis:', error)
-    // Em caso de erro, retorna array vazio para não quebrar o build
-    products = []
+    imoveis = []
   }
 
-  const properties: FeaturedProperty[] = products.map((p) => {
-    const images = extractImageUrls(p)
+  const properties: FeaturedProperty[] = imoveis.map((imovel) => {
+    const fotos = fotosMap.get(imovel.idImovel) || []
+    
+    // Se não tiver fotos, usar placeholder
+    if (fotos.length === 0) {
+      fotos.push('/placeholder.jpg')
+    }
+
+    // Montar localização
+    const locationParts = []
+    if (imovel.bairro) locationParts.push(imovel.bairro)
+    if (imovel.rua) locationParts.push(imovel.rua)
+    if (imovel.numero) locationParts.push(imovel.numero)
+    const location = locationParts.length > 0 ? locationParts.join(', ') : null
+
+    // Área: usar a_construida se disponível, senão m_terreno
+    const area = imovel.a_construida 
+      ? parseFloat(imovel.a_construida.replace(/[^\d,]/g, '').replace(',', '.')) || 0
+      : imovel.m_terreno
+      ? parseFloat(imovel.m_terreno.replace(/[^\d,]/g, '').replace(',', '.')) || 0
+      : 0
 
     return {
-      id: p.id,
-      name: p.name,
-      price: formatPrice(p.price),
-      image: images[0],
-      bedrooms: p.beds ?? 0,
-      bathrooms: p.baths ?? 0,
-      area: p.sqft ?? 0,
-      location: p.location,
-      description: p.description,
-      galleryImages: images,
+      id: imovel.idImovel.toString(),
+      name: imovel.titulo,
+      price: formatPrice(imovel.valor),
+      image: fotos[0],
+      bedrooms: imovel.quartos ?? 0,
+      bathrooms: imovel.banheiros ?? 0,
+      area: Math.round(area),
+      location: location,
+      description: imovel.descricao,
+      galleryImages: fotos,
     }
   })
 

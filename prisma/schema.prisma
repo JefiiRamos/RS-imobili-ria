@@ -1,540 +1,391 @@
-// prisma/schema.prisma
 generator client {
-    provider = "prisma-client-js"
+  provider = "prisma-client-js"
 }
 
 datasource db {
-    provider = "mysql"
-    url      = env("DATABASE_URL")
+  provider = "mysql"
+  url      = env("DATABASE_URL")
 }
 
-enum Role {
-    ADMIN
-    DESIGNER
-    CUSTOMER
+model ceo {
+  id        Int     @id @default(autoincrement())
+  nome      String  @db.VarChar(150)
+  subtitulo String  @db.VarChar(200)
+  descricao String  @db.VarChar(255)
+  tags      String  @db.VarChar(255)
+  img       String? @db.VarChar(50)
 }
 
-enum ProductStatus {
-    DRAFT
-    ACTIVE
-    ARCHIVED
+model cidades {
+  id     Int    @unique(map: "id") @default(autoincrement())
+  uf     String @default("") @db.VarChar(4)
+  cidade String @default("") @db.VarChar(50)
+
+  @@index([cidade], map: "cidade")
+  @@index([id], map: "id_2")
 }
 
-enum AssetType {
-    IMAGE
-    PSD
-    AI
-    SVG
-    FONT
-    VIDEO
-    ZIP
-    OTHER
-    PNG
+model cliente_campanha {
+  id         Int      @id @default(autoincrement())
+  idCampanha Int
+  resposta   Int?
+  nome       String   @db.VarChar(200)
+  email      String   @db.VarChar(200)
+  fone       String   @db.VarChar(15)
+  data       DateTime @db.DateTime(0)
 }
 
-enum BillingPeriod {
-    MONTHLY
-    YEARLY
+model contatos {
+  id    Int     @id @default(autoincrement())
+  nome  String  @db.VarChar(200)
+  email String  @db.VarChar(200)
+  creci String? @db.VarChar(100)
+  tipo  String  @db.VarChar(50)
+  fone1 String  @db.VarChar(15)
+  fone2 String? @db.VarChar(15)
+  fone3 String? @db.VarChar(15)
+  fone4 String? @db.VarChar(15)
 }
 
-enum SubscriptionStatus {
-    TRIALING
-    ACTIVE
-    PAST_DUE
-    CANCELED
-    INACTIVE
+model curriculos {
+  id        Int      @id @default(autoincrement())
+  nome      String   @db.VarChar(255)
+  email     String   @db.VarChar(255)
+  fone      String   @db.VarChar(20)
+  curriculo String   @db.VarChar(255)
+  data      DateTime @db.DateTime(0)
 }
 
-enum PaymentMethod {
-    CARD
-    PIX
-    BOLETO
+model data_locacao {
+  id          Int      @id @default(autoincrement())
+  idImovel    Int
+  data_inicio DateTime @db.Date
+  data_fim    DateTime @db.Date
 }
 
-enum Provider {
-    MERCADO_PAGO
-    PAGBANK
-    OTHER
+model depoimentos {
+  id         Int     @id @default(autoincrement())
+  id_user    Int?
+  nome       String  @db.VarChar(200)
+  depoimento String  @db.LongText
+  cidade     String  @db.VarChar(200)
+  img        String? @db.VarChar(200)
+  status     Int
 }
 
-enum OrderType {
-    SUBSCRIPTION_INITIAL
-    RENEWAL
-    ONE_OFF
+model doc_send {
+  id      Int      @id @default(autoincrement())
+  id_doc  Int
+  destino Int
+  data    DateTime @db.DateTime(0)
 }
 
-enum OrderStatus {
-    PENDING
-    PAID
-    CANCELED
-    REFUNDED
+model documentos {
+  id        Int      @id @default(autoincrement())
+  id_user   Int
+  visto     Int?
+  documento String   @db.VarChar(255)
+  arquivo   String   @db.VarChar(255)
+  data_cad  DateTime @db.DateTime(0)
 }
 
-enum InvoiceStatus {
-    OPEN
-    PAID
-    VOID
-    CANCELED
+model enderecos {
+  id     Int     @id @default(autoincrement())
+  cidade String  @db.VarChar(200)
+  bairro String  @db.VarChar(150)
+  rua    String  @db.VarChar(200)
+  numero String  @db.VarChar(20)
+  cep    String  @db.VarChar(20)
+  mapa   String? @db.LongText
 }
 
-enum PaymentStatus {
-    PENDING
-    APPROVED
-    DECLINED
-    REFUNDED
-    CHARGED_BACK
+model estados {
+  id     Int    @id @default(autoincrement())
+  uf     String @default("") @db.VarChar(10)
+  estado String @default("") @db.VarChar(20)
 }
 
-enum EntitlementSource {
-    SUBSCRIPTION
-    MANUAL
-    ORDER
+model fiador_procurador {
+  id           Int       @id @default(autoincrement())
+  idCadPor     Int
+  idEdPor      Int?
+  fiador       Int?      @default(0)
+  procurador   Int?      @default(0)
+  nome         String    @db.VarChar(255)
+  email        String?   @db.VarChar(255)
+  sexo         String    @db.VarChar(10)
+  estado_civil String    @db.VarChar(20)
+  fones        String    @db.VarChar(200)
+  celular      String?   @db.VarChar(100)
+  cidade       String    @db.VarChar(200)
+  bairro       String?   @db.VarChar(120)
+  rua          String?   @db.VarChar(255)
+  numero       String?   @db.VarChar(20)
+  cpf          String    @db.VarChar(20)
+  rg           String    @db.VarChar(15)
+  prova        String?   @db.LongText
+  bens         String?   @db.LongText
+  profissao    String    @db.VarChar(255)
+  data_cad     DateTime  @db.DateTime(0)
+  data_up      DateTime? @db.DateTime(0)
 }
 
-enum WebhookStatus {
-    RECEIVED
-    PROCESSED
-    FAILED
+model fotos_imovel {
+  idFotos      Int     @id @default(autoincrement())
+  idImovel     Int?
+  idLancamento Int?
+  idCampanha   Int?
+  img          String  @db.VarChar(255)
+  capa         String? @db.VarChar(255)
 }
 
-enum OrderItemType {
-    PLAN
-    PRODUCT
+model imagens {
+  id         Int    @id @default(autoincrement())
+  idNoticia  Int?
+  idPromocao Int?
+  id_user    Int?
+  idGanhador Int?
+  img        String @db.VarChar(255)
+  capa       Int?
 }
 
-model User {
-    id        String   @id @default(cuid())
-    email     String   @unique
-    name      String?
-    cpf       String?  @unique
-    password  String?
-    role      Role     @default(CUSTOMER)
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
-
-    subscriptions Subscription[]
-    orders        Order[]
-    entitlements  UserEntitlement[]
-    customerLinks CustomerProvider[]
-    Account       Account[]
-    Session       Session[]
-    downloadLogs  DownloadLog[]
-    accessLogs    AccessLog[]
+model imoveis {
+  idImovel        Int       @id @default(autoincrement())
+  idProprietario  Int?      @default(0)
+  idCadPor        Int
+  idEdPor         Int?      @default(0)
+  idProcurador    Int?      @default(0)
+  idCidade        Int
+  idTipo          Int
+  analise         Int?      @default(0)
+  titulo          String    @db.VarChar(255)
+  url             String    @db.VarChar(255)
+  finalidade      String    @db.VarChar(50)
+  proximidades    String?   @db.VarChar(255)
+  descricao       String    @db.LongText
+  banheiros       Int?      @default(0)
+  quartos         Int?      @default(0)
+  suites          Int?      @default(0)
+  garagem         Int?      @default(0)
+  a_terreno       String?   @db.VarChar(20)
+  m_terreno       String?   @db.VarChar(30)
+  a_construida    String?   @db.VarChar(20)
+  caracteristicas String?   @db.LongText
+  valor           Decimal   @db.Decimal(15, 2)
+  valorAluguel    Decimal?  @db.Decimal(15, 2)
+  financia        String?   @default("0") @db.VarChar(3)
+  mobiliado       String?   @default("0") @db.VarChar(3)
+  destaque        String?   @default("0") @db.VarChar(3)
+  bairro          String?   @db.VarChar(150)
+  rua             String?   @db.VarChar(255)
+  numero          String?   @db.VarChar(50)
+  status          String    @db.VarChar(100)
+  data_cad        DateTime  @db.DateTime(0)
+  data_up         DateTime? @db.DateTime(0)
 }
 
-model Category {
-    id          String   @id @default(cuid())
-    name        String
-    slug        String   @unique
-    description String?
-    createdAt   DateTime @default(now())
-    updatedAt   DateTime @updatedAt
-
-    products ProductCategory[]
+model info_adicional {
+  id    Int    @id @default(autoincrement())
+  nome  String @db.VarChar(2555)
+  texto String @db.LongText
+  icone String @db.VarChar(50)
 }
 
-model Product {
-    id          String        @id @default(cuid())
-    name        String
-    slug        String        @unique
-    description String?       @db.LongText
-    status      ProductStatus @default(DRAFT)
-    isPublic    Boolean       @default(false)
-    userId      String?
-    refNumber   Int           @unique @default(autoincrement()) @map("ref_number") // Número de referência do produto
-
-    // Campos para imagens
-    mainImage String? @db.LongText // URL ou base64 da imagem principal
-    img       String? @db.LongText // URL da primeira imagem
-    img2      String? @db.LongText // URL da segunda imagem
-    images    Json? // Array de imagens adicionais [{"url": "...", "label": "..."}]
-
-    // Campos para arquivos de download
-    arquivoPdf String? @db.LongText // URL do arquivo PDF
-    arquivoPng String? @db.LongText // URL do arquivo PNG
-
-    // Campo para link do Canvas
-    linkCanvas String? @db.LongText // Link do Canvas
-
-    
-    calendarBlocks Json?    @map("calendar_blocks")
-    // Campos específicos para imóveis
-    price          Decimal? // Preço do imóvel
-    location       String? // Endereço completo
-    beds           Int? // Número de quartos
-    baths          Int? // Número de banheiros
-    suites         Int? // Número de suítes
-    guestsCapacity Int? // Capacidade máxima de hóspedes
-    bedsDescription String? // Descrição das camas (ex.: 3 casal, 4 solteiro, 1 beliche)
-    sqft           Int? // Área em m²
-    garage         Int? // Número de garagens
-    yearBuilt      Int? // Ano de construção
-    propertyType   String? // Tipo: Casa, Apartamento, etc.
-    propertyStatus String? // Status: À venda, Para alugar, etc.
-    amenities      Json? // Comodidades (lista de strings ou objetos). Ex.: ["Ar-condicionado", "Wi-Fi", "Piscina"] ou [{"name":"Ar-condicionado"}]
-    coordinates    Json? // Coordenadas geográficas {"lat": -23.5613, "lng": -46.6558}
-    videos         Json? // Vídeos do imóvel [{"url": "...", "label": "...", "type": "upload|youtube|vimeo"}]
-    phone          String? // Telefone de contato
-    ownerName      String? // Nome do proprietário
-
-    metadata  Json?
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
-
-    categories      ProductCategory[]
-    assets          DesignAsset[]
-    plans           PlanProduct[]
-    entitlements    UserEntitlement[]
-    orderItems      OrderItem[]
-    contactMessages ContactMessage[]
-    downloadLogs    DownloadLog[]
+model lancamentos {
+  id              Int       @id @default(autoincrement())
+  idCadPor        Int
+  idEdPor         Int?      @default(0)
+  idCidade        Int
+  nome            String    @db.VarChar(255)
+  descricao       String    @db.LongText
+  unidades        Int?      @default(0)
+  caracteristicas String?   @db.VarChar(255)
+  proximidades    String?   @db.VarChar(255)
+  status          String    @db.VarChar(100)
+  menor_valor     Decimal?  @db.Decimal(15, 2)
+  maior_valor     Decimal?  @db.Decimal(15, 2)
+  destaque        String?   @default("0") @db.VarChar(3)
+  video           String?   @db.VarChar(255)
+  bairro          String?   @db.VarChar(150)
+  rua             String?   @db.VarChar(200)
+  numero          String?   @db.VarChar(50)
+  url             String?   @db.VarChar(255)
+  data_cad        DateTime  @db.DateTime(0)
+  data_up         DateTime? @db.DateTime(0)
 }
 
-model ProductCategory {
-    product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
-    productId  String
-    category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
-    categoryId String
-
-    @@id([productId, categoryId])
-    @@index([categoryId])
+model men_send {
+  id      Int      @id @default(autoincrement())
+  id_msg  Int
+  destino Int
+  data    DateTime @db.DateTime(0)
 }
 
-model DesignAsset {
-    id         String    @id @default(cuid())
-    product    Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
-    productId  String
-    label      String?
-    uri        String
-    type       AssetType
-    sizeBytes  BigInt?
-    width      Int?
-    height     Int?
-    checksum   String?
-    previewUri String?
-    createdAt  DateTime  @default(now())
-
-    @@index([productId])
+model mensagens {
+  id             Int      @id @default(autoincrement())
+  id_user        Int?
+  id_resp        Int?
+  form_contato   Int?     @default(0)
+  form_interesse Int?     @default(0)
+  nome           String?  @db.VarChar(255)
+  email          String?  @db.VarChar(255)
+  foneFixo       String?  @db.VarChar(20)
+  celular        String?  @db.VarChar(50)
+  assunto        String?  @db.VarChar(255)
+  mensagem       String   @db.LongText
+  visto          Int?
+  data_cad       DateTime @db.DateTime(0)
 }
 
-model Plan {
-    id                   String        @id @default(cuid())
-    name                 String
-    slug                 String        @unique
-    description          String?
-    billingPeriod        BillingPeriod
-    priceCents           Int
-    currency             String        @default("BRL")
-    active               Boolean       @default(true)
-    trialDays            Int           @default(0)
-    // Limites de download
-    maxDownloadsPerMonth Int? // Máximo de downloads por mês
-    maxDownloadsPerDay   Int? // Máximo de downloads por dia
-    metadata             Json?
-    createdAt            DateTime      @default(now())
-    updatedAt            DateTime      @updatedAt
-
-    products      PlanProduct[]
-    subscriptions Subscription[]
-    orderItems    OrderItem[]
+model newsletter_emails {
+  id     Int      @id @default(autoincrement())
+  status Int?     @default(0)
+  email  String   @db.VarChar(255)
+  data   DateTime @default(now()) @db.Timestamp(0)
 }
 
-model PlanProduct {
-    plan      Plan    @relation(fields: [planId], references: [id], onDelete: Cascade)
-    planId    String
-    product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
-    productId String
-
-    @@id([planId, productId])
-    @@index([productId])
+model newsletter_msg {
+  id        Int       @id @default(autoincrement())
+  titulo    String    @db.VarChar(255)
+  mensagem  String    @db.LongText
+  img       String    @db.VarChar(255)
+  data_cad  DateTime  @db.DateTime(0)
+  data_send DateTime? @db.DateTime(0)
 }
 
-model Subscription {
-    id                     String             @id @default(cuid())
-    user                   User               @relation(fields: [userId], references: [id], onDelete: Cascade)
-    userId                 String
-    plan                   Plan               @relation(fields: [planId], references: [id], onDelete: Restrict)
-    planId                 String
-    status                 SubscriptionStatus @default(TRIALING)
-    paymentMethod          PaymentMethod
-    provider               Provider
-    providerSubscriptionId String?
-    startAt                DateTime           @default(now())
-    currentPeriodStart     DateTime
-    currentPeriodEnd       DateTime
-    cancelAtPeriodEnd      Boolean            @default(false)
-    canceledAt             DateTime?
-    metadata               Json?
-    createdAt              DateTime           @default(now())
-    updatedAt              DateTime           @updatedAt
-
-    orders       Order[]
-    entitlements UserEntitlement[]
-
-    @@unique([provider, providerSubscriptionId])
-    @@index([userId])
-    @@index([planId])
-    @@index([status])
-    @@index([currentPeriodEnd])
+model noticias {
+  id       Int       @id @default(autoincrement())
+  idCadPor Int
+  idEdPor  Int?
+  titulo   String    @db.VarChar(255)
+  texto    String    @db.LongText
+  url      String    @db.VarChar(255)
+  data_cad DateTime  @db.DateTime(0)
+  data_up  DateTime? @db.DateTime(0)
 }
 
-model Order {
-    id               String        @id @default(cuid())
-    user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-    userId           String
-    subscription     Subscription? @relation(fields: [subscriptionId], references: [id])
-    subscriptionId   String?
-    type             OrderType
-    status           OrderStatus   @default(PENDING)
-    totalAmountCents Int
-    currency         String        @default("BRL")
-    provider         Provider
-    providerOrderId  String?
-    createdAt        DateTime      @default(now())
-    updatedAt        DateTime      @updatedAt
-
-    items        OrderItem[]
-    invoices     Invoice[]
-    entitlements UserEntitlement[]
-
-    @@unique([provider, providerOrderId])
-    @@index([userId])
-    @@index([subscriptionId])
-    @@index([status])
-    @@index([provider])
+model paginas {
+  id        Int     @id @default(autoincrement())
+  campanha  Int?
+  nome      String  @db.VarChar(200)
+  titulo    String  @db.VarChar(200)
+  descricao Bytes   @db.VarBinary(200)
+  tags      String  @db.VarChar(200)
+  url       String  @db.VarChar(255)
+  conteudo  String  @db.LongText
+  img       String? @db.VarChar(255)
 }
 
-model OrderItem {
-    id              String        @id @default(cuid())
-    order           Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
-    orderId         String
-    itemType        OrderItemType
-    planId          String?
-    productId       String?
-    quantity        Int           @default(1)
-    unitAmountCents Int
-    subtotalCents   Int
-
-    plan    Plan?    @relation(fields: [planId], references: [id])
-    product Product? @relation(fields: [productId], references: [id])
-
-    @@index([orderId])
-    @@index([planId])
-    @@index([productId])
+model parceiros {
+  id   Int     @id @default(autoincrement())
+  nome String  @db.VarChar(255)
+  url  String? @db.VarChar(255)
+  img  String  @db.VarChar(255)
 }
 
-model Invoice {
-    id                String        @id @default(cuid())
-    order             Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
-    orderId           String
-    provider          Provider
-    status            InvoiceStatus @default(OPEN)
-    dueDate           DateTime?
-    pdfUrl            String?
-    linhaDigitavel    String?
-    pixQrCode         String?
-    pixCopiaCola      String?
-    providerInvoiceId String?
-    createdAt         DateTime      @default(now())
-    updatedAt         DateTime      @updatedAt
-
-    payments Payment[]
-
-    @@unique([provider, providerInvoiceId])
-    @@index([orderId])
-    @@index([status])
-    @@index([provider])
+model promo_ganhador {
+  id         Int      @id @default(autoincrement())
+  idPromo    Int
+  nome       String   @db.VarChar(255)
+  depoimento String   @db.LongText
+  data       DateTime @db.DateTime(0)
 }
 
-model Payment {
-    id                String        @id @default(cuid())
-    invoice           Invoice       @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
-    invoiceId         String
-    provider          Provider
-    method            PaymentMethod
-    status            PaymentStatus @default(PENDING)
-    amountCents       Int
-    paidAt            DateTime?
-    providerPaymentId String?
-    providerRaw       Json?
-    createdAt         DateTime      @default(now())
-    updatedAt         DateTime      @updatedAt
-
-    webhookEvents WebhookEvent[]
-
-    @@unique([provider, providerPaymentId])
-    @@index([invoiceId])
-    @@index([status])
-    @@index([provider])
+model promocoes {
+  id          Int       @id @default(autoincrement())
+  idCadPor    Int
+  idEdPor     Int?
+  nome        String    @db.VarChar(255)
+  subTitulo   String?   @db.VarChar(255)
+  descricao   String    @db.LongText
+  regras      String?   @db.LongText
+  data_inicio DateTime  @db.Date
+  data_fim    DateTime  @db.Date
+  url         String    @db.VarChar(255)
+  data_cad    DateTime  @db.DateTime(0)
+  data_up     DateTime? @db.DateTime(0)
 }
 
-model UserEntitlement {
-    id             String            @id @default(cuid())
-    user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
-    userId         String
-    product        Product           @relation(fields: [productId], references: [id], onDelete: Cascade)
-    productId      String
-    source         EntitlementSource
-    subscription   Subscription?     @relation(fields: [subscriptionId], references: [id])
-    subscriptionId String?
-    order          Order?            @relation(fields: [orderId], references: [id])
-    orderId        String?
-    expiresAt      DateTime?
-    createdAt      DateTime          @default(now())
-    updatedAt      DateTime          @updatedAt
-
-    @@unique([userId, productId, source, subscriptionId, orderId])
-    @@index([userId])
-    @@index([productId])
+model servicos {
+  id    Int     @id @default(autoincrement())
+  nome  String  @db.VarChar(200)
+  texto String  @db.LongText
+  img   String? @db.VarChar(255)
+  url   String  @db.VarChar(150)
 }
 
-// Novo modelo para rastrear downloads
-model DownloadLog {
-    id        String    @id @default(cuid())
-    user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-    userId    String
-    product   Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
-    productId String
-    assetType AssetType // Tipo do arquivo baixado (PSD, AI, SVG, etc.)
-    fileSize  BigInt? // Tamanho do arquivo em bytes
-    ipAddress String? // IP do usuário (opcional, para auditoria)
-    userAgent String? // User agent do navegador (opcional, para auditoria)
-    createdAt DateTime  @default(now())
-
-    @@index([userId])
-    @@index([productId])
-    @@index([createdAt])
-    @@index([userId, createdAt]) // Para consultas de downloads por período
+model slides {
+  id     Int     @id @default(autoincrement())
+  titulo String  @db.VarChar(255)
+  resumo String  @db.VarChar(255)
+  url    String? @db.VarChar(255)
+  img    String  @db.VarChar(255)
 }
 
-model WebhookEvent {
-    id               String        @id @default(cuid())
-    provider         Provider
-    eventType        String
-    providerEventId  String?
-    status           WebhookStatus @default(RECEIVED)
-    signatureValid   Boolean       @default(false)
-    payloadHash      String?
-    headers          Json?
-    payload          Json
-    relatedPayment   Payment?      @relation(fields: [relatedPaymentId], references: [id])
-    relatedPaymentId String?
-    processedAt      DateTime?
-    createdAt        DateTime      @default(now())
-
-    @@unique([provider, providerEventId])
-    @@index([provider])
-    @@index([status])
+model tipo_imovel {
+  idTipo Int     @id @default(autoincrement())
+  tipo   String  @db.VarChar(100)
+  icone  String? @db.VarChar(50)
 }
 
-model CustomerProvider {
-    id                 String   @id @default(cuid())
-    user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-    userId             String
-    provider           Provider
-    providerCustomerId String
-    createdAt          DateTime @default(now())
-
-    @@unique([provider, providerCustomerId])
-    @@index([userId, provider])
+model user_online {
+  id       Int      @id @default(autoincrement())
+  sessao   String   @db.VarChar(255)
+  url      String   @db.VarChar(255)
+  ip       String   @db.VarChar(255)
+  time_end DateTime @db.DateTime(0)
 }
 
-model Account {
-    id                String  @id @default(cuid())
-    userId            String
-    type              String
-    provider          String
-    providerAccountId String
-    refresh_token     String?
-    access_token      String?
-    expires_at        Int?
-    token_type        String?
-    scope             String?
-    id_token          String?
-    session_state     String?
-
-    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-    @@unique([provider, providerAccountId])
-    @@index([userId])
+model usuario {
+  id            Int           @id @default(autoincrement())
+  idCidade      Int?
+  idFiador      Int?
+  nome          String        @db.VarChar(255)
+  sexo          String?       @db.VarChar(30)
+  email         String?       @db.VarChar(255)
+  senha         String?       @db.VarChar(255)
+  reSenha       String?       @db.VarChar(255)
+  foneFixo      String        @db.VarChar(255)
+  foneCel       String?       @db.VarChar(255)
+  bairro        String?       @db.VarChar(255)
+  rua           String?       @db.VarChar(255)
+  numero        String?       @db.VarChar(255)
+  rg            String?       @db.VarChar(255)
+  cpf           String?       @db.VarChar(255)
+  estadoCivil   String?       @db.VarChar(255)
+  conjuge       String?       @db.VarChar(255)
+  nivel         usuario_nivel
+  potencial     String?       @db.VarChar(255)
+  clienteCad    DateTime      @db.DateTime(0)
+  clienteUp     DateTime?     @db.DateTime(0)
+  clientePerfil String?       @db.VarChar(255)
+  foto          String?       @db.VarChar(255)
+  aviso_cad     Int?          @default(0)
+  status        Int           @default(0)
 }
 
-model Session {
-    id           String   @id @default(cuid())
-    sessionToken String   @unique
-    userId       String
-    expires      DateTime
-
-    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-    @@index([userId])
+model vagas {
+  id   Int      @id @default(autoincrement())
+  vaga String   @db.LongText
+  data DateTime @db.Date
 }
 
-model VerificationToken {
-    identifier String
-    token      String   @unique
-    expires    DateTime
-
-    @@unique([identifier, token])
+model views {
+  id           Int  @id @default(autoincrement())
+  home         Int?
+  idPg         Int?
+  idImovel     Int?
+  idNoticia    Int?
+  idLancamento Int?
+  idServicos   Int?
+  idPromocao   Int?
+  dia          Int
+  mes          Int
+  ano          Int
+  visitas      Int  @default(0)
 }
 
-model AccessLog {
-    id          Int        @id @default(autoincrement())
-    userId      String? // <-- precisa ser String para casar com User.id
-    ip          String
-    city        String?
-    browser     String     @default("Other")
-    deviceType  DeviceType
-    isIphone    Boolean    @default(false)
-    createdAt   DateTime   @default(now())
-    deviceBrand String?
-    deviceModel String?
-
-    user User? @relation(fields: [userId], references: [id])
-
-    @@index([userId], map: "AccessLog_userId_idx")
-}
-
-model Supporters {
-    id          String   @id @default(cuid())
-    userId      String? // <-- precisa ser String para casar com User.id
-    name        String
-    profession  String? // Profissão do prestador de serviço
-    description String?  @db.LongText // Descrição do profissional
-    phone       String? // Telefone de contato
-    img         String?  @db.LongText // URL da primeira imagem
-    createdAt   DateTime @default(now())
-    updatedAt   DateTime @updatedAt
-}
-
-enum DeviceType {
-    MOBILE
-    DESKTOP
-}
-
-model ContactMessage {
-    id         String   @id @default(cuid())
-    name       String
-    message    String
-    phone      String?
-    propertyId String?
-    property   Product? @relation(fields: [propertyId], references: [id])
-    createdAt  DateTime @default(now())
-    updatedAt  DateTime @updatedAt
-}
-
-model Boat {
-    id          String   @id @default(cuid())
-    name        String
-    type        String // Tipo: Lancha de Luxo, Iate de Luxo, etc.
-    description String?  @db.LongText
-    mainImage   String?  @db.LongText // URL da imagem principal
-    images      Json? // Array de imagens [{"url": "...", "label": "..."}]
-    phone       String? // Telefone de contato
-    capacity    String? // Capacidade (ex: 8 pessoas)
-    price       String? // Preço (ex: R$ 800/dia)
-    status      String   @default("ACTIVE") // ACTIVE, INACTIVE, RENTED
-    userId      String? // ID do usuário que cadastrou
-    createdAt   DateTime @default(now())
-    updatedAt   DateTime @updatedAt
+enum usuario_nivel {
+  cliente
+  admin
 }

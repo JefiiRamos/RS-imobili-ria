@@ -5,7 +5,7 @@ import PropertyCard from '@/components/property-card'
 import PropertyModal from '@/components/property-modal'
 
 export interface FeaturedProperty {
-  id: string
+  id: string | number
   name: string
   price: string
   image: string
