@@ -249,7 +249,7 @@ export default function ContactFormWrapper() {
           <h2 className="text-3xl font-bold text-white mb-8 text-center">Nossa Localização</h2>
           <div className="rounded-lg overflow-hidden h-96 bg-[#001a2e] border border-[#1a4d6d]">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.0540071471265!2d-46.6552!3d-23.5615!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0edf8f%3A0x343d4c6aee941e0!2sAvenida%20Paulista%2C%201000%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+              src="https://www.google.com/maps?q=R.+Pres.+Getúlio+Vargas,+945,+Boa+Esperança+-+MG,+37170-000&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}
