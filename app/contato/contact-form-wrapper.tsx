@@ -64,23 +64,23 @@ export default function ContactFormWrapper() {
             <div className="bg-white/5 border border-white/10 p-8 rounded-lg hover:-translate-y-2 transition-transform duration-300">
               <Phone className="w-8 h-8 text-[#d4a574] mb-4" />
               <h3 className="text-xl font-bold text-white mb-2">Telefone</h3>
-              <p className="text-gray-300 mb-2">(11) 9999-9999</p>
-              <p className="text-gray-400 text-sm">Seg. - Sex. 9h às 18h</p>
+              <p className="text-gray-300 mb-2">+55 (35) 3851-3886</p>
+              <p className="text-gray-400 text-sm">Seg. - Sex. 8h30 às 17h</p>
             </div>
 
             <div className="bg-white/5 border border-white/10 p-8 rounded-lg hover:-translate-y-2 transition-transform duration-300">
               <Mail className="w-8 h-8 text-[#d4a574] mb-4" />
               <h3 className="text-xl font-bold text-white mb-2">Email</h3>
-              <p className="text-gray-300 mb-2">contato@rsimobiliaria.com.br</p>
+              <p className="text-gray-300 mb-2">rsimobiliarias@hotmail.com</p>
               <p className="text-gray-400 text-sm">Responderemos em até 24h</p>
             </div>
 
             <div className="bg-white/5 border border-white/10 p-8 rounded-lg hover:-translate-y-2 transition-transform duration-300">
               <MapPin className="w-8 h-8 text-[#d4a574] mb-4" />
               <h3 className="text-xl font-bold text-white mb-2">Endereço</h3>
-              <p className="text-gray-300 mb-2">Avenida Paulista, 1000</p>
-              <p className="text-gray-300 mb-1">São Paulo, SP</p>
-              <p className="text-gray-400 text-sm">CEP: 01311-100</p>
+              <p className="text-gray-300 mb-2">R. Pres. Getúlio Vargas, 945</p>
+              <p className="text-gray-300 mb-1">Boa Esperança - MG</p>
+              <p className="text-gray-400 text-sm">CEP: 37170-000, Brasil</p>
             </div>
           </div>
 
@@ -208,14 +208,14 @@ export default function ContactFormWrapper() {
                     <Clock className="w-5 h-5 text-[#d4a574] mt-1 shrink-0" />
                     <div>
                       <p className="text-white font-semibold">Segunda a Sexta</p>
-                      <p className="text-gray-300">9:00 - 18:00</p>
+                      <p className="text-gray-300">8h30 - 17h00</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Clock className="w-5 h-5 text-[#d4a574] mt-1 shrink-0" />
                     <div>
                       <p className="text-white font-semibold">Sábado</p>
-                      <p className="text-gray-300">9:00 - 13:00</p>
+                      <p className="text-gray-300">Fechado</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">

@@ -33,15 +33,15 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               <li className="flex items-center gap-2 text-gray-300">
                 <Phone size={16} className="text-[#d4a574]" />
-                <span>(11) 9999-9999</span>
+                <span>+55 (35) 3851-3886</span>
               </li>
               <li className="flex items-center gap-2 text-gray-300">
                 <Mail size={16} className="text-[#d4a574]" />
-                <span>contato@rsimobiliaria.com.br</span>
+                <span>rsimobiliarias@hotmail.com</span>
               </li>
               <li className="flex items-start gap-2 text-gray-300">
                 <MapPin size={16} className="text-[#d4a574] mt-0.5" />
-                <span>São Paulo, SP</span>
+                <span>R. Pres. Getúlio Vargas, 945<br />Boa Esperança - MG, 37170-000</span>
               </li>
             </ul>
           </div>
