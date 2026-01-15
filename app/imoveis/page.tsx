@@ -33,12 +33,15 @@ export default async function PropertiesPage() {
       tiposMap.set(tipo.idTipo, tipo.tipo)
     })
 
-    // Buscar todos os imóveis ativos
+    // Buscar apenas imóveis com status "Ativo" (excluir vendido, pausado, alugado, inativo)
+    // Usar OR para capturar variações de case: "Ativo", "ativo", "ATIVO"
     imoveis = await prisma.imoveis.findMany({
       where: {
-        status: {
-          not: 'Inativo',
-        },
+        OR: [
+          { status: 'Ativo' },
+          { status: 'ativo' },
+          { status: 'ATIVO' },
+        ],
       },
       orderBy: {
         data_cad: 'desc',
@@ -108,6 +111,10 @@ export default async function PropertiesPage() {
     // Tipo do imóvel
     const tipo = tiposMap.get(imovel.idTipo) || 'Imóvel'
 
+    // Normalizar finalidade: capitalizar primeira letra (venda -> Venda, aluguel -> Aluguel)
+    const finalidadeRaw = imovel.finalidade || 'venda'
+    const finalidade = finalidadeRaw.charAt(0).toUpperCase() + finalidadeRaw.slice(1).toLowerCase()
+
     return {
       id: imovel.idImovel.toString(),
       name: imovel.titulo,
@@ -120,6 +127,7 @@ export default async function PropertiesPage() {
       location: location,
       description: imovel.descricao,
       galleryImages: fotos,
+      finalidade: finalidade, // Venda ou Aluguel (normalizado)
     }
   })
 

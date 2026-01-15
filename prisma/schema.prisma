@@ -389,3 +389,15 @@ enum usuario_nivel {
   cliente
   admin
 }
+
+model equipe {
+  id          Int      @id @default(autoincrement())
+  nome        String   @db.VarChar(255)
+  cargo       String   @db.VarChar(255)
+  descricao   String   @db.LongText
+  img         String?  @db.VarChar(255)
+  ordem       Int      @default(0)
+  status      String   @default("Ativo") @db.VarChar(50)
+  data_cad    DateTime @default(now()) @db.DateTime(0)
+  data_up     DateTime? @db.DateTime(0)
+}

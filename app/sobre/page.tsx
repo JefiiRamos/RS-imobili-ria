@@ -31,9 +31,9 @@ export default function AboutPage() {
             </div>
             <div className="relative">
               <img
-                src="/placeholder.svg?key=5s9k1"
+                src="/logoimobiliaria.png"
                 alt="Escritório RS Imobiliária"
-                className="rounded-lg w-full h-auto shadow-2xl"
+                className=" w-full h-aut"
               />
             </div>
           </div>

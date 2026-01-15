@@ -83,7 +83,16 @@ export default async function FeaturedPropertiesSection() {
       })
     }
   } catch (error) {
-    console.error('Erro ao buscar imóveis:', error)
+    // Tratar erros de forma mais amigável
+    if (error instanceof Error) {
+      console.error('Erro ao buscar imóveis:', error.message)
+      // Se for erro de conexão com banco, log mais detalhado
+      if (error.message.includes('DATABASE_URL') || error.message.includes('Environment variable')) {
+        console.error('⚠️ Verifique se DATABASE_URL está configurada no arquivo .env.local')
+      }
+    } else {
+      console.error('Erro ao buscar imóveis:', error)
+    }
     imoveis = []
   }
 

@@ -21,6 +21,7 @@ pnpm-debug.log*
 
 # Ambiente
 .env
+.env.local
 .env.*.local
 *.local
 

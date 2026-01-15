@@ -17,6 +17,7 @@ export interface Property {
   location?: string | null
   description?: string | null
   galleryImages?: string[]
+  finalidade?: string // Venda ou Aluguel
 }
 
 interface PropertiesListProps {
@@ -29,6 +30,7 @@ export default function PropertiesList({ properties, tipos }: PropertiesListProp
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null)
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 10000000])
   const [bedroomFilter, setBedroomFilter] = useState<number | null>(null)
+  const [finalidadeFilter, setFinalidadeFilter] = useState<string | null>(null) // Filtro de aluguel/venda
 
   const filteredProperties = useMemo(() => {
     return properties.filter((property) => {
@@ -36,9 +38,12 @@ export default function PropertiesList({ properties, tipos }: PropertiesListProp
       const matchesType = !selectedType || property.type === selectedType
       const matchesPrice = price >= priceRange[0] && price <= priceRange[1]
       const matchesBedrooms = !bedroomFilter || property.bedrooms >= bedroomFilter
-      return matchesType && matchesPrice && matchesBedrooms
+      // Comparação case-insensitive para finalidade (pode ter variações: Venda/venda, Aluguel/aluguel)
+      const matchesFinalidade = !finalidadeFilter || 
+        (property.finalidade && property.finalidade.toLowerCase() === finalidadeFilter.toLowerCase())
+      return matchesType && matchesPrice && matchesBedrooms && matchesFinalidade
     })
-  }, [properties, selectedType, priceRange, bedroomFilter])
+  }, [properties, selectedType, priceRange, bedroomFilter, finalidadeFilter])
 
   // Calcular preço máximo para o slider
   const maxPrice = useMemo(() => {
@@ -57,6 +62,43 @@ export default function PropertiesList({ properties, tipos }: PropertiesListProp
             <div className="flex items-center gap-2 mb-8">
               <Filter size={20} className="text-[#d4a574]" />
               <h2 className="text-xl font-bold text-white">Filtros</h2>
+            </div>
+
+            {/* Finalidade Filter (Aluguel/Venda) */}
+            <div className="mb-6">
+              <h3 className="text-white font-semibold mb-3 text-sm">Finalidade</h3>
+              <div className="space-y-3">
+                <button
+                  onClick={() => setFinalidadeFilter(null)}
+                  className={`relative w-full text-left py-1 transition-colors ${
+                    finalidadeFilter === null
+                      ? 'text-white font-semibold after:absolute after:bg-[#d4a574] after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:scale-x-100'
+                      : 'text-gray-300 hover:text-white after:absolute after:bg-[#d4a574] after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-300'
+                  }`}
+                >
+                  Todos
+                </button>
+                <button
+                  onClick={() => setFinalidadeFilter('Venda')}
+                  className={`relative w-full text-left py-1 transition-colors ${
+                    finalidadeFilter === 'Venda'
+                      ? 'text-white font-semibold after:absolute after:bg-[#d4a574] after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:scale-x-100'
+                      : 'text-gray-300 hover:text-white after:absolute after:bg-[#d4a574] after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-300'
+                  }`}
+                >
+                  Venda
+                </button>
+                <button
+                  onClick={() => setFinalidadeFilter('Aluguel')}
+                  className={`relative w-full text-left py-1 transition-colors ${
+                    finalidadeFilter === 'Aluguel'
+                      ? 'text-white font-semibold after:absolute after:bg-[#d4a574] after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:scale-x-100'
+                      : 'text-gray-300 hover:text-white after:absolute after:bg-[#d4a574] after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-300'
+                  }`}
+                >
+                  Aluguel
+                </button>
+              </div>
             </div>
 
             {/* Type Filter */}
