@@ -69,7 +69,6 @@ export default async function PropertiesPage() {
           if (foto.img) {
             const imageUrl = getImageUrl(foto.img)
             // Se for capa (capa === '1' ou capa === 'S'), adicionar no início
-            // Caso contrário, adicionar no final
             const isCapa = foto.capa === '1' || foto.capa === 'S' || foto.capa === 's'
             if (isCapa) {
               existing.unshift(imageUrl) // Adiciona no início
