@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import PropertyModal from '@/components/property-modal'
 import PropertyCard from '@/components/property-card'
 import { Filter } from 'lucide-react'
 
@@ -27,7 +26,6 @@ interface PropertiesListProps {
 
 export default function PropertiesList({ properties, tipos }: PropertiesListProps) {
   const [selectedType, setSelectedType] = useState<string | null>(null)
-  const [selectedProperty, setSelectedProperty] = useState<Property | null>(null)
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 10000000])
   const [bedroomFilter, setBedroomFilter] = useState<number | null>(null)
   const [finalidadeFilter, setFinalidadeFilter] = useState<string | null>(null) // Filtro de aluguel/venda
@@ -53,8 +51,6 @@ export default function PropertiesList({ properties, tipos }: PropertiesListProp
 
   return (
     <>
-      <PropertyModal property={selectedProperty as any} onClose={() => setSelectedProperty(null)} />
-
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         {/* Sidebar Filters */}
         <div className="lg:col-span-1">
@@ -193,7 +189,7 @@ export default function PropertiesList({ properties, tipos }: PropertiesListProp
           {filteredProperties.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredProperties.map((property) => (
-                <PropertyCard key={property.id} property={property as any} onClick={() => setSelectedProperty(property)} />
+                <PropertyCard key={property.id} property={property as any} />
               ))}
             </div>
           ) : (

@@ -135,8 +135,17 @@ model fotos_imovel {
   idImovel     Int?
   idLancamento Int?
   idCampanha   Int?
-  img          String  @db.VarChar(255)
+  img          String  @db.Text
   capa         String? @db.VarChar(255)
+}
+
+model videos_imovel {
+  idVideo      Int     @id @default(autoincrement())
+  idImovel     Int?
+  idLancamento Int?
+  url          String  @db.Text
+  tipo         String  @db.VarChar(50)
+  label        String? @db.VarChar(255)
 }
 
 model imagens {
@@ -145,7 +154,7 @@ model imagens {
   idPromocao Int?
   id_user    Int?
   idGanhador Int?
-  img        String @db.VarChar(255)
+  img        String @db.Text
   capa       Int?
 }
 
