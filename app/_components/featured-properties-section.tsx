@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 import { getImageUrl } from '@/lib/image-utils'
+import { unstable_noStore as noStore } from 'next/cache'
 import FeaturedPropertiesGrid, {
   FeaturedProperty,
 } from './featured-properties-grid'
@@ -26,17 +27,22 @@ function formatPrice(value: any): string {
 }
 
 export default async function FeaturedPropertiesSection() {
-  let imoveis = []
+  // Desabilitar cache - sempre buscar dados frescos do banco
+  noStore()
+  
+  let imoveis: Awaited<ReturnType<typeof prisma.imoveis.findMany>> = []
   let fotosMap = new Map<number, string[]>()
   
   try {
-    // Buscar imóveis em destaque
+    // Buscar imóveis em destaque com status ativo
     imoveis = await prisma.imoveis.findMany({
       where: {
         destaque: '1', // Imóveis em destaque
-        status: {
-          not: 'Inativo', // Excluir inativos
-        },
+        OR: [
+          { status: 'Ativo' },
+          { status: 'ativo' },
+          { status: 'ATIVO' },
+        ],
       },
       orderBy: {
         data_cad: 'desc',
@@ -69,9 +75,8 @@ export default async function FeaturedPropertiesSection() {
               console.log(`Imóvel ${foto.idImovel}: ${foto.img} -> ${imageUrl} (capa: ${foto.capa})`)
             }
             
-            // Se for capa (capa === '1' ou capa === 1), adicionar no início
-            // Caso contrário, adicionar no final
-            const isCapa = foto.capa === '1' || foto.capa === 1 || foto.capa === 'S' || foto.capa === 's'
+            // Se for capa (capa === '1' ou capa === 'S'), adicionar no início
+            const isCapa = foto.capa === '1' || foto.capa === 'S' || foto.capa === 's'
             if (isCapa) {
               existing.unshift(imageUrl) // Adiciona no início
             } else {
@@ -111,8 +116,10 @@ export default async function FeaturedPropertiesSection() {
     if (imovel.numero) locationParts.push(imovel.numero)
     const location = locationParts.length > 0 ? locationParts.join(', ') : null
 
-    // Área: usar a_construida se disponível, senão m_terreno
-    const area = imovel.a_construida 
+    // Área: usar a_terreno (onde o formulário salva), com fallback para outros campos
+    const area = imovel.a_terreno 
+      ? parseFloat(imovel.a_terreno.replace(/[^\d,]/g, '').replace(',', '.')) || 0
+      : imovel.a_construida
       ? parseFloat(imovel.a_construida.replace(/[^\d,]/g, '').replace(',', '.')) || 0
       : imovel.m_terreno
       ? parseFloat(imovel.m_terreno.replace(/[^\d,]/g, '').replace(',', '.')) || 0

@@ -4,6 +4,10 @@ import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
 import PropertyDetails from './_components/property-details'
 
+// Desabilitar cache - sempre buscar dados frescos do banco
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 function formatPrice(value: any): string {
   if (value == null) return 'Sob consulta'
 

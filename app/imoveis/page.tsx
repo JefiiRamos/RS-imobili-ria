@@ -2,6 +2,10 @@ import { prisma } from '@/lib/prisma'
 import { getImageUrl } from '@/lib/image-utils'
 import PropertiesList, { Property } from './_components/properties-list'
 
+// Desabilitar cache - sempre buscar dados frescos do banco
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 function formatPrice(value: any): string {
   if (value == null) return 'Sob consulta'
 
