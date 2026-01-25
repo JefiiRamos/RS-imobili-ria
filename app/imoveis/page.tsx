@@ -22,7 +22,7 @@ function formatPrice(value: any): string {
 }
 
 export default async function PropertiesPage() {
-  let imoveis = []
+  let imoveis: Awaited<ReturnType<typeof prisma.imoveis.findMany>> = []
   let fotosMap = new Map<number, string[]>()
   let tiposMap = new Map<number, string>()
   
@@ -68,9 +68,9 @@ export default async function PropertiesPage() {
           const existing = fotosMap.get(foto.idImovel) || []
           if (foto.img) {
             const imageUrl = getImageUrl(foto.img)
-            // Se for capa (capa === '1' ou capa === 1), adicionar no início
+            // Se for capa (capa === '1' ou capa === 'S'), adicionar no início
             // Caso contrário, adicionar no final
-            const isCapa = foto.capa === '1' || foto.capa === 1 || foto.capa === 'S' || foto.capa === 's'
+            const isCapa = foto.capa === '1' || foto.capa === 'S' || foto.capa === 's'
             if (isCapa) {
               existing.unshift(imageUrl) // Adiciona no início
             } else {
@@ -101,8 +101,11 @@ export default async function PropertiesPage() {
     if (imovel.numero) locationParts.push(imovel.numero)
     const location = locationParts.length > 0 ? locationParts.join(', ') : null
 
-    // Área: usar a_construida se disponível, senão m_terreno
-    const area = imovel.a_construida 
+    // Área: usar a_terreno (que é onde o formulário salva o campo sqft)
+    // Fallback para a_construida ou m_terreno se existirem
+    const area = imovel.a_terreno 
+      ? parseFloat(imovel.a_terreno.replace(/[^\d,]/g, '').replace(',', '.')) || 0
+      : imovel.a_construida
       ? parseFloat(imovel.a_construida.replace(/[^\d,]/g, '').replace(',', '.')) || 0
       : imovel.m_terreno
       ? parseFloat(imovel.m_terreno.replace(/[^\d,]/g, '').replace(',', '.')) || 0
@@ -128,6 +131,10 @@ export default async function PropertiesPage() {
       description: imovel.descricao,
       galleryImages: fotos,
       finalidade: finalidade, // Venda ou Aluguel (normalizado)
+      garagem: imovel.garagem ?? 0,
+      suites: imovel.suites ?? 0,
+      caracteristicas: imovel.caracteristicas,
+      proximidades: imovel.proximidades,
     }
   })
 

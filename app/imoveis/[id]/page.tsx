@@ -100,7 +100,7 @@ export default async function PropertyPage({ params }: PageProps) {
     fotosDb.forEach((foto) => {
       if (foto.img) {
         const imageUrl = getImageUrl(foto.img)
-        const isCapa = foto.capa === '1' || foto.capa === 1 || foto.capa === 'S' || foto.capa === 's'
+        const isCapa = foto.capa === '1' || foto.capa === 'S' || foto.capa === 's'
         if (isCapa) {
           fotos.unshift(imageUrl)
         } else {
@@ -125,8 +125,11 @@ export default async function PropertyPage({ params }: PageProps) {
   if (imovel.numero) locationParts.push(imovel.numero)
   const location = locationParts.length > 0 ? locationParts.join(', ') : null
 
-  // Área
-  const area = imovel.a_construida 
+  // Área: usar a_terreno (que é onde o formulário salva o campo sqft)
+  // Fallback para a_construida ou m_terreno se existirem
+  const area = imovel.a_terreno 
+    ? parseFloat(imovel.a_terreno.replace(/[^\d,]/g, '').replace(',', '.')) || 0
+    : imovel.a_construida
     ? parseFloat(imovel.a_construida.replace(/[^\d,]/g, '').replace(',', '.')) || 0
     : imovel.m_terreno
     ? parseFloat(imovel.m_terreno.replace(/[^\d,]/g, '').replace(',', '.')) || 0

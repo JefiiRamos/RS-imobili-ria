@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, Bed, Bath, Square, Car, MapPin, Share2, Copy, Check } from 'lucide-react'
 
@@ -31,6 +31,12 @@ export default function PropertyDetails({ property }: PropertyDetailsProps) {
   const [selectedImage, setSelectedImage] = useState(0)
   const [copied, setCopied] = useState(false)
   const [imageError, setImageError] = useState<Set<number>>(new Set())
+  const [currentUrl, setCurrentUrl] = useState('')
+
+  // Obter a URL atual apenas no cliente para evitar erro de hidratação
+  useEffect(() => {
+    setCurrentUrl(window.location.href)
+  }, [])
 
   const images = property.galleryImages || [property.image]
 
@@ -234,7 +240,7 @@ export default function PropertyDetails({ property }: PropertyDetailsProps) {
               {/* WhatsApp */}
               <a
                 href={`https://wa.me/5500000000000?text=${encodeURIComponent(
-                  `Olá! Tenho interesse no imóvel: ${property.name} - ${property.price}\n\nLink: ${typeof window !== 'undefined' ? window.location.href : ''}`
+                  `Olá! Tenho interesse no imóvel: ${property.name} - ${property.price}${currentUrl ? `\n\nLink: ${currentUrl}` : ''}`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

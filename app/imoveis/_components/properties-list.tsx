@@ -17,6 +17,10 @@ export interface Property {
   description?: string | null
   galleryImages?: string[]
   finalidade?: string // Venda ou Aluguel
+  garagem?: number
+  suites?: number
+  caracteristicas?: string | null
+  proximidades?: string | null
 }
 
 interface PropertiesListProps {
