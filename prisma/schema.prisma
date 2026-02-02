@@ -159,38 +159,42 @@ model imagens {
 }
 
 model imoveis {
-  idImovel        Int       @id @default(autoincrement())
-  idProprietario  Int?      @default(0)
-  idCadPor        Int
-  idEdPor         Int?      @default(0)
-  idProcurador    Int?      @default(0)
-  idCidade        Int
-  idTipo          Int
-  analise         Int?      @default(0)
-  titulo          String    @db.VarChar(255)
-  url             String    @db.VarChar(255)
-  finalidade      String    @db.VarChar(50)
-  proximidades    String?   @db.VarChar(255)
-  descricao       String    @db.LongText
-  banheiros       Int?      @default(0)
-  quartos         Int?      @default(0)
-  suites          Int?      @default(0)
-  garagem         Int?      @default(0)
-  a_terreno       String?   @db.VarChar(20)
-  m_terreno       String?   @db.VarChar(30)
-  a_construida    String?   @db.VarChar(20)
-  caracteristicas String?   @db.LongText
-  valor           Decimal   @db.Decimal(15, 2)
-  valorAluguel    Decimal?  @db.Decimal(15, 2)
-  financia        String?   @default("0") @db.VarChar(3)
-  mobiliado       String?   @default("0") @db.VarChar(3)
-  destaque        String?   @default("0") @db.VarChar(3)
-  bairro          String?   @db.VarChar(150)
-  rua             String?   @db.VarChar(255)
-  numero          String?   @db.VarChar(50)
-  status          String    @db.VarChar(100)
-  data_cad        DateTime  @db.DateTime(0)
-  data_up         DateTime? @db.DateTime(0)
+  idImovel          Int       @id @default(autoincrement())
+  idProprietario    Int?      @default(0)
+  idCadPor          Int
+  idEdPor           Int?      @default(0)
+  idProcurador      Int?      @default(0)
+  idCidade          Int
+  idTipo            Int
+  analise           Int?      @default(0)
+  titulo            String    @db.VarChar(255)
+  url               String    @db.VarChar(255)
+  finalidade        String    @db.VarChar(50)
+  proximidades      String?   @db.VarChar(255)
+  descricao         String    @db.LongText
+  banheiros         Int?      @default(0)
+  quartos           Int?      @default(0)
+  suites            Int?      @default(0)
+  garagem           Int?      @default(0)
+  a_terreno         String?   @db.VarChar(20)
+  m_terreno         String?   @db.VarChar(30)
+  a_construida      String?   @db.VarChar(20)
+  caracteristicas   String?   @db.LongText
+  valor             Decimal   @db.Decimal(15, 2)
+  valorAluguel      Decimal?  @db.Decimal(15, 2)
+  financia          String?   @default("0") @db.VarChar(3)
+  mobiliado         String?   @default("0") @db.VarChar(3)
+  destaque          String?   @default("0") @db.VarChar(3)
+  bairro            String?   @db.VarChar(150)
+  rua               String?   @db.VarChar(255)
+  numero            String?   @db.VarChar(50)
+  status            String    @db.VarChar(100)
+  data_cad          DateTime  @db.DateTime(0)
+  data_up           DateTime? @db.DateTime(0)
+  imagemBanner      String?   @db.VarChar(500)
+  infoFinanciamento String?   @db.LongText
+  lancamentoInfo    String?   @db.LongText
+  textoConvidativo  String?   @db.LongText
 }
 
 model info_adicional {
@@ -397,16 +401,4 @@ model views {
 enum usuario_nivel {
   cliente
   admin
-}
-
-model equipe {
-  id          Int      @id @default(autoincrement())
-  nome        String   @db.VarChar(255)
-  cargo       String   @db.VarChar(255)
-  descricao   String   @db.LongText
-  img         String?  @db.VarChar(255)
-  ordem       Int      @default(0)
-  status      String   @default("Ativo") @db.VarChar(50)
-  data_cad    DateTime @default(now()) @db.DateTime(0)
-  data_up     DateTime? @db.DateTime(0)
 }

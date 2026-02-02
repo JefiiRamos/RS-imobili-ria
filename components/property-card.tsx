@@ -12,6 +12,9 @@ interface Property {
   bedrooms: number
   bathrooms: number
   area: number
+  finalidade?: string
+  lancamentoInfo?: string | null
+  infoFinanciamento?: string | null
 }
 
 interface PropertyCardProps {
@@ -52,6 +55,23 @@ export default function PropertyCard({ property, onClick }: PropertyCardProps) {
           loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+        <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+          {property.finalidade && (
+            <span className="px-2 py-1 bg-[#d4a574] text-[#001a2e] text-xs font-semibold rounded">
+              {property.finalidade}
+            </span>
+          )}
+          {property.lancamentoInfo && (
+            <span className="px-2 py-1 bg-emerald-600/90 text-white text-xs font-semibold rounded">
+              Lançamento
+            </span>
+          )}
+          {property.infoFinanciamento && (
+            <span className="px-2 py-1 bg-blue-600/90 text-white text-xs font-semibold rounded">
+              Financiamento
+            </span>
+          )}
+        </div>
         <div className="absolute top-4 right-4 px-3 py-1.5 bg-black/40 backdrop-blur-sm border border-white/20 rounded-lg text-white text-sm font-semibold">
           {property.price}
         </div>

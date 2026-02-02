@@ -113,6 +113,11 @@ export default async function PropertyPage({ params }: PageProps) {
       }
     })
 
+    // Foto em destaque: imagemBanner primeiro na galeria
+    if (imovel.imagemBanner) {
+      fotos.unshift(getImageUrl(imovel.imagemBanner))
+    }
+
     if (fotos.length === 0) {
       fotos.push('/placeholder.jpg')
     }
@@ -160,6 +165,10 @@ export default async function PropertyPage({ params }: PageProps) {
     suites: imovel.suites ?? 0,
     caracteristicas: imovel.caracteristicas,
     proximidades: imovel.proximidades,
+    infoFinanciamento: imovel.infoFinanciamento ?? null,
+    textoConvidativo: imovel.textoConvidativo ?? null,
+    lancamentoInfo: imovel.lancamentoInfo ?? null,
+    imagemBanner: imovel.imagemBanner ?? null,
   }
 
   return (

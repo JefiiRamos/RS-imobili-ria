@@ -92,9 +92,14 @@ export default async function PropertiesPage() {
   const properties: Property[] = imoveis.map((imovel) => {
     const fotos = fotosMap.get(imovel.idImovel) || []
     
+    // Foto em destaque: imagemBanner tem prioridade, depois primeira foto da galeria
+    const bannerUrl = imovel.imagemBanner ? getImageUrl(imovel.imagemBanner) : null
+    const featuredImage = bannerUrl || fotos[0]
+    const galleryImages = bannerUrl ? [bannerUrl, ...fotos] : fotos
+
     // Se não tiver fotos, usar placeholder
-    if (fotos.length === 0) {
-      fotos.push('/placeholder.jpg')
+    if (galleryImages.length === 0) {
+      galleryImages.push('/placeholder.jpg')
     }
 
     // Montar localização
@@ -125,19 +130,23 @@ export default async function PropertiesPage() {
       id: imovel.idImovel.toString(),
       name: imovel.titulo,
       price: formatPrice(imovel.valor),
-      image: fotos[0],
+      image: featuredImage || galleryImages[0],
       bedrooms: imovel.quartos ?? 0,
       bathrooms: imovel.banheiros ?? 0,
       area: Math.round(area),
       type: tipo,
       location: location,
       description: imovel.descricao,
-      galleryImages: fotos,
+      galleryImages,
       finalidade: finalidade, // Venda ou Aluguel (normalizado)
       garagem: imovel.garagem ?? 0,
       suites: imovel.suites ?? 0,
       caracteristicas: imovel.caracteristicas,
       proximidades: imovel.proximidades,
+      infoFinanciamento: imovel.infoFinanciamento ?? null,
+      textoConvidativo: imovel.textoConvidativo ?? null,
+      lancamentoInfo: imovel.lancamentoInfo ?? null,
+      imagemBanner: imovel.imagemBanner ?? null,
     }
   })
 

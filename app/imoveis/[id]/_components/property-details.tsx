@@ -21,6 +21,10 @@ interface Property {
   suites?: number
   caracteristicas?: string | null
   proximidades?: string | null
+  infoFinanciamento?: string | null
+  textoConvidativo?: string | null
+  lancamentoInfo?: string | null
+  imagemBanner?: string | null
 }
 
 interface PropertyDetailsProps {
@@ -258,6 +262,16 @@ export default function PropertyDetails({ property }: PropertyDetailsProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 space-y-6">
+              {/* Texto convidativo (destaque para o cliente) */}
+              {property.textoConvidativo && (
+                <div className="bg-[#d4a574]/10 border border-[#d4a574]/30 rounded-xl p-6">
+                  <h3 className="text-xl font-semibold text-[#d4a574] mb-4">Destaque</h3>
+                  <div className="text-gray-200 whitespace-pre-line leading-relaxed">
+                    {property.textoConvidativo}
+                  </div>
+                </div>
+              )}
+
               {/* Descrição */}
               <div className="bg-white/5 border border-white/10 rounded-xl p-6">
                 <h3 className="text-xl font-semibold text-white mb-4">Descrição</h3>
@@ -265,6 +279,26 @@ export default function PropertyDetails({ property }: PropertyDetailsProps) {
                   {property.description || 'Nenhuma descrição disponível.'}
                 </div>
               </div>
+
+              {/* Financiamento */}
+              {property.infoFinanciamento && (
+                <div className="bg-white/5 border border-white/10 rounded-xl p-6">
+                  <h3 className="text-xl font-semibold text-white mb-4">Financiamento</h3>
+                  <div className="text-gray-300 whitespace-pre-line leading-relaxed">
+                    {property.infoFinanciamento}
+                  </div>
+                </div>
+              )}
+
+              {/* Lançamento */}
+              {property.lancamentoInfo && (
+                <div className="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-6">
+                  <h3 className="text-xl font-semibold text-emerald-400 mb-4">Lançamento</h3>
+                  <div className="text-gray-300 whitespace-pre-line leading-relaxed">
+                    {property.lancamentoInfo}
+                  </div>
+                </div>
+              )}
 
               {/* Proximidades */}
               {property.proximidades && (

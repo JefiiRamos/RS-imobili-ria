@@ -21,6 +21,10 @@ export interface Property {
   suites?: number
   caracteristicas?: string | null
   proximidades?: string | null
+  infoFinanciamento?: string | null
+  textoConvidativo?: string | null
+  lancamentoInfo?: string | null
+  imagemBanner?: string | null
 }
 
 interface PropertiesListProps {
